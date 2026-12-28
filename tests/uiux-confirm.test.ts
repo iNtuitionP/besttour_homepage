@@ -1,6 +1,6 @@
 /**
  * 2026-12-28 사용자 컨펌 — UIUX 시안 1·3·4·6·8 과 메모("작은 회색 설명 다 없애 달라")의 계약.
- * (시안 5 연결 끊김 = tests/quick-quote.test.ts · 시안 7 푸터 메뉴 = tests/site-menu.test.ts · 시안 2 영문 메일 접수는 별도 배포)
+ * (시안 5 연결 끊김 = tests/quick-quote.test.ts · 시안 7 푸터 메뉴 = tests/site-menu.test.ts · 시안 2 영문 메일 접수 = tests/quick-quote.test.ts §8)
  *
  * 화면의 실제 모양(겹침·한 줄·CLS)은 브라우저로 잰다 — 여기서는 되돌아가면 안 되는 것만 잠근다.
  */

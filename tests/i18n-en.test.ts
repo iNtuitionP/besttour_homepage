@@ -451,7 +451,7 @@ const LEDGER_ON_EN: ReadonlyArray<{ file: string; refs: readonly string[]; scree
   { file: "app/[locale]/(site)/about/page.tsx", screen: "/en/about 회사 정보 표((주)베스트모빌리티 줄 포함 — OF2-A) · 찾아오시는 길 주소", notice: true, refs: ["COMPANY.address", "COMPANY.branchAddress", "COMPANY.legalName", "COMPANY.mailOrderIssuer", "COMPANY.mailOrderNo", "RELATED_COMPANY"] },
   { file: "app/[locale]/(site)/fleet/page.tsx", screen: "/en/fleet 보험 본문", notice: true, refs: ["INSURANCE"] },
   // P3-8: 위저드(/quote)를 지우고 홈 간편 견적 모달로 옮겼다 — 동의 고지 본문은 Hero(서버)가 원장에서 읽어 모달에 내린다.
-  { file: "components/home/Hero.tsx", screen: "/en 간편 견적 모달의 개인정보 수집·이용 고지 본문", notice: true, refs: ["PRIVACY_NOTICE"] },
+  { file: "components/home/Hero.tsx", screen: "/en 간편 견적 모달의 개인정보 수집·이용 고지 본문(시안 2 부터 /en 은 메일 칸이라 보이지 않는다 — 위젯을 되돌릴 때를 위해 남긴 경로)", notice: true, refs: ["PRIVACY_NOTICE"] },
   // P1-7: 청약철회 제한 문장이 약관 제8조 발췌(withdrawal.ts — 삭제)에서 원장 WITHDRAWAL.notice 로 바뀌었다. 체크박스 라벨은 원장 확정 영문(consentLabelEn).
   // OF-T2-3: 취소·청약철회는 렌더 시각의 판(refundPolicyAt)에서 — 자세히 보기 안의 한국어 한 벌·원문이 en 에 남는다. 예고는 로케일 틀이라 영문.
   { file: "components/quote/WithdrawalNotice.tsx", screen: "/en 간편 견적 모달의 신청 전 확인 사항 · 청약철회 제한 고지", notice: true, refs: ["PAYMENT", "QUOTE_BASIS", "refundPolicyAt"] },

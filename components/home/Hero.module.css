@@ -328,20 +328,51 @@
   padding: var(--space-stack-md) var(--space-inline-md) var(--space-stack-sm);
   border-bottom: 1px solid var(--border-decorative);
 }
-/* 영문 화면 전용 해외 문의 이메일 안내 (사장님 요청 2026-10-28) */
-.quoteIntl {
-  margin: 0 0 var(--space-stack-sm);
-  padding: var(--space-stack-xs) var(--space-inline-sm);
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-primary);
-  background: var(--bg-subtle);
-  border-radius: var(--radius-control);
-  overflow-wrap: anywhere;
+/* 영문 화면의 메일 접수 칸 (시안 2 · EmailQuote.tsx) — PC 에서는 왼쪽 사진과 같은 높이로 늘어난다 */
+.quoteMail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-stack-sm);
+  padding: var(--space-stack-lg) var(--space-inline-md);
+  text-align: center;
 }
-.quoteIntl a {
-  font-weight: 700;
+.mailTitle {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+.mailAddress {
+  padding: var(--space-stack-md) var(--space-inline-xs);
+  border-radius: var(--radius-control);
+  background: var(--bg-subtle);
   color: var(--text-link);
+  /* 주소가 한 줄에 다 보이는 크기 — 320px 폰부터 */
+  font-size: clamp(19px, 6.4vw, 30px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  white-space: nowrap;
+}
+.mailGuide {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+@media (min-width: 1024px) {
+  .quoteMail {
+    align-self: stretch;
+  }
+  .mailAddress {
+    font-size: 30px;
+  }
 }
 .quoteTitle {
   margin: 0;

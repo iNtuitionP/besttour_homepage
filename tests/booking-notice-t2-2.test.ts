@@ -211,6 +211,11 @@ describe.each(["ko", "en"] as const)("2-a. 지운 자리 (%s) — 푸터 · 홈 
   test("견적 위젯 — Hero 가 위젯에 verbatim·결제 안내를 내리지 않는다(모달 legal.bookingNotice 는 그대로)", async () => {
     state.locale = locale;
     const widget = findEl(await Hero(), (el) => el.type === QuoteWidget);
+    // 시안 2(2026-12-28): 영문 홈은 위젯 대신 메일 칸이라 위젯이 없다 — 접수 안내 문장도 없다.
+    if (locale === "en") {
+      expect(widget).toBeUndefined();
+      return;
+    }
     expect(widget, "QuoteWidget").toBeDefined();
     const props = widget!.props as Record<string, unknown>;
     expect("bookingNotice" in props).toBe(false);

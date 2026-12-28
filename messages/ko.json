@@ -99,10 +99,13 @@
           "chipsOn": 0
         }
       },
+      "email": {
+        "title": "이메일로 견적 신청",
+        "guide": "운행 일정·구간·인원을 함께 적어 주세요."
+      },
       "widget": {
         "label": "견적 신청 위젯",
         "title": "견적 신청",
-        "intlNotice": "해외 문의는 이메일 <mail>{email}</mail> 로 보내 주세요.",
         "origin": "출발지",
         "dest": "도착지",
         "date": "출발일",

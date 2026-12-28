@@ -4,7 +4,7 @@
  * 'use client' 는 여기 오지 않는다. 상태가 필요한 조각(MobileMenu)과 경로를 아는 조각(Nav · LocaleSwitch)만
  * 클라이언트다. tests/layout.test.ts 가 파일명으로 그 경계를 단언한다.
  *
- * 담는 것은 넷이다 — 로고 · 위 메뉴(HEADER_MENU — P7-6 사용자 결정: 회사소개 · 차량소개·보험내용 · 견적요청 · 예약확인 · 공지사항 · 갤러리
+ * 담는 것은 넷이다 — 로고 · 위 메뉴(headerMenu — P7-6 사용자 결정: 회사소개 · 차량소개·보험내용 · 견적요청 · 예약확인(영문은 뺌 — 시안 2) · 공지사항 · 갤러리
  * + env 가 있을 때 네이버 블로그) · 예약·상담 전화 · 언어 전환(P2-6b). 이용안내는 위 메뉴에서 빠지고 푸터에 남는다.
  *   - 전화는 대표번호(OF3-C — ko 는 COMPANY.mainTel 1566-…, 영문은 예약·상담 전화 +82 표기: 1566 은 해외에서 걸리지 않는다). 예약·상담 010 번호는 플로팅 버튼이 맡는다.
  *     모바일 패널 맨 아래에도 같은 번호의 전화 버튼을 둔다(목업 variant-08 .drawer .btn).
@@ -28,7 +28,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { hasSeparateMainLine, mainPhone } from "@/lib/contact-phone";
 import { ledgerUi } from "@/lib/i18n/ledger-ui";
-import { HEADER_MENU, LEGACY_MENU } from "@/lib/legacy-menu-map";
+import { headerMenu, LEGACY_MENU } from "@/lib/legacy-menu-map";
 
 import LocaleSwitch from "./LocaleSwitch";
 import MobileMenu from "./MobileMenu";
@@ -39,6 +39,7 @@ export default async function Header() {
   const [t, locale] = await Promise.all([getTranslations("layout"), getLocale()]);
   const ui = ledgerUi(locale);
   const menuLabels = Object.fromEntries(LEGACY_MENU.map((m) => [m.key, t(`menu.${m.key}`)]));
+  const items = headerMenu(locale);
   const phone = mainPhone(locale);
   // 대표번호가 따로 있는 화면(ko)만 '대표번호' 라벨 — en 은 자리의 번호가 예약·상담 번호라 그 라벨이다.
   const telLabel = hasSeparateMainLine(locale) ? ui.labels.contact.mainTel : ui.labels.contact.consultTel;
@@ -51,7 +52,7 @@ export default async function Header() {
       </a>
 
       <MobileMenu
-        items={HEADER_MENU}
+        items={items}
         itemLabels={menuLabels}
         labels={{ open: t("menuOpen"), close: t("menuClose"), nav: t("mobileNav") }}
         call={{ href: phone.href, label: telLabel, number: phone.display }}
@@ -69,7 +70,7 @@ export default async function Header() {
 
         <div className={styles.nav} data-nav="primary">
           <Nav
-            items={HEADER_MENU}
+            items={items}
             labels={menuLabels}
             ariaLabel={t("primaryNav")}
             classes={{

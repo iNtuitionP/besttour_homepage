@@ -99,10 +99,13 @@
           "chipsOn": 0
         }
       },
+      "email": {
+        "title": "Request a quote by email",
+        "guide": "Please include your travel dates, route and group size."
+      },
       "widget": {
         "label": "Quote request widget",
         "title": "Request a quote",
-        "intlNotice": "For international inquiries, please email us at <mail>{email}</mail>.",
         "origin": "From",
         "dest": "To",
         "date": "Departure date",
@@ -158,7 +161,7 @@
       "registered": "Registered charter bus booking agency",
       "airport": "Airport Pickup & Drop-off (Transfer Specialists)",
       "since": "Since {year}",
-      "intake": "24-hour online requests"
+      "intake": "Quotes by email"
     },
     "how": {
       "eyebrow": "How it works",

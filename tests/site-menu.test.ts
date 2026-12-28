@@ -49,7 +49,7 @@ vi.mock("@/i18n/navigation", () => ({
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
 import { loadMessages } from "@/i18n/messages";
-import { HEADER_MENU, LEGACY_MENU, MENU_BY_GROUP } from "@/lib/legacy-menu-map";
+import { headerMenu, LEGACY_MENU, MENU_BY_GROUP } from "@/lib/legacy-menu-map";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const ko = JSON.parse(readFileSync(path.join(ROOT, "messages/ko.json"), "utf8")) as { layout: Record<string, string> };
@@ -90,7 +90,7 @@ const HEADER_EXPECTED = {
     ["/about", "About Us"],
     ["/fleet", "Vehicles · Insurance"],
     ["/#quote", "Request a Quote"],
-    ["/reservation/check", "Check Booking"],
+    // 예약확인 없음 — 영문 문의는 메일로 받는다(시안 2)
     ["/notices", "Notices"],
     ["/gallery", "Gallery"],
   ],
@@ -105,10 +105,14 @@ const FOOTER_EXPECTED = {
 /** 위 메뉴에서 빠진 것 — 어느 메뉴에도(위·아래) 링크로 남지 않는 것은 앞의 둘이다. */
 const GONE_HREFS = ["/fares", "/about#location"] as const;
 
-describe("0. 데이터 — HEADER_MENU · MENU_BY_GROUP (env 없음: 블로그 숨김)", () => {
-  test("HEADER_MENU 는 LEGACY_MENU 에서 header:true 만, 순서 유지 — 6개 + 블로그(외부·env)", () => {
-    expect(HEADER_MENU.map((m) => m.key)).toEqual(["about", "fleet", "quote", "reservationCheck", "notices", "gallery", "blog"]);
-    expect(HEADER_MENU).toEqual(LEGACY_MENU.filter((m) => m.header));
+describe("0. 데이터 — headerMenu · MENU_BY_GROUP (env 없음: 블로그 숨김)", () => {
+  test("headerMenu(ko) 는 LEGACY_MENU 에서 header:true 만, 순서 유지 — 6개 + 블로그(외부·env)", () => {
+    expect(headerMenu("ko").map((m) => m.key)).toEqual(["about", "fleet", "quote", "reservationCheck", "notices", "gallery", "blog"]);
+    expect(headerMenu("ko")).toEqual(LEGACY_MENU.filter((m) => m.header));
+  });
+
+  test("headerMenu(en) 은 예약확인만 뺀다 — 영문 문의는 메일로 받아 조회할 접수가 없다(시안 2)", () => {
+    expect(headerMenu("en")).toEqual(headerMenu("ko").filter((m) => m.key !== "reservationCheck"));
   });
 
   test("이용안내는 위 메뉴가 아니라 푸터 고객센터 열에만 있다", () => {
@@ -127,17 +131,17 @@ describe("0. 데이터 — HEADER_MENU · MENU_BY_GROUP (env 없음: 블로그 �
   });
 });
 
-describe.each(["ko", "en"] as const)("1. 머리글 렌더 (%s) — 위 메뉴 6개 · 순서", (locale) => {
+describe.each(["ko", "en"] as const)("1. 머리글 렌더 (%s) — 위 메뉴 ko 6개 · en 5개(예약확인 없음) · 순서", (locale) => {
   const layout = LAYOUT[locale];
 
-  test("PC 머리글(주요 메뉴) = 6개, 순서·경로·라벨", async () => {
+  test("PC 머리글(주요 메뉴) — 순서·경로·라벨", async () => {
     state.locale = locale;
     const html = withIntl(locale, await Header());
     const links = navLinks(html, layout.primaryNav).map((l) => [l.href, l.text]);
     expect(links).toEqual(HEADER_EXPECTED[locale].map(([h, t]) => [h, t]));
   });
 
-  test("휴대폰 메뉴 패널 = 같은 6개, 같은 순서", async () => {
+  test("휴대폰 메뉴 패널 = PC 와 같은 항목, 같은 순서", async () => {
     state.locale = locale;
     const html = withIntl(locale, await Header());
     const links = navLinks(html, layout.mobileNav).map((l) => [l.href, l.text]);

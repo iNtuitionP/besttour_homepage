@@ -18,6 +18,7 @@
  * 버튼 아래 작은 안내 두 줄(목업 .quote__note — 결제 안내 · 접수 안내)도 사장님 요청 7(2026-10-10 · T2-2)로 지웠다 — 목업과 다르다.
  * 제목 아래 안내 한 줄(widget.sub)은 2026-12-28 사용자 메모("작은 회색 설명 다 없애 달라")로 지웠다.
  * 접수 안내 verbatim 은 모달의 제출 버튼 위와 완료 화면에서 보인다(legal.bookingNotice).
+ * 시안 2(2026-12-28 컨펌): 영문 화면은 이 위젯 대신 메일 칸(EmailQuote.tsx)을 보인다 — 지금 이 위젯을 그리는 화면은 한국어 홈뿐이다.
  */
 import { useTranslations } from "next-intl";
 import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
@@ -60,7 +61,6 @@ export function QuoteWidget({
   groups,
   defaults,
   locale,
-  intlEmail = null,
   legal,
   turnstileSiteKey,
   turnstileAction,
@@ -69,8 +69,6 @@ export function QuoteWidget({
   groups: QuoteGroup[];
   defaults: { origin: string; dest: string };
   locale: string;
-  /** 영문 화면에서만 서버(Hero)가 넘기는 회사 메일 — 있으면 제목 위에 해외 문의 이메일 안내 한 줄(사장님 요청 2026-10-28). */
-  intlEmail?: string | null;
   legal: QuickQuoteLegal;
   turnstileSiteKey: string;
   turnstileAction: string;
@@ -184,14 +182,6 @@ export function QuoteWidget({
   return (
     <aside className={s.quote} id="quote" aria-label={labels.widget} data-testid="quote-widget">
       <div className={s.quoteHd}>
-        {intlEmail ? (
-          <p className={s.quoteIntl} data-testid="quote-intl-notice">
-            {tRoot.rich("home.hero.widget.intlNotice", {
-              email: intlEmail,
-              mail: (chunks) => <a href={`mailto:${intlEmail}`}>{chunks}</a>,
-            })}
-          </p>
-        ) : null}
         <h2 className={s.quoteTitle}>{labels.title}</h2>
       </div>
 

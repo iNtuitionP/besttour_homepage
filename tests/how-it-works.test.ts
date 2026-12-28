@@ -94,6 +94,8 @@ describe("홈 '이용 방법' — ko 는 원장 steps(무변경) · en 은 원�
       expect(s.length).toBeGreaterThan(0);
       expect(HANGUL.test(s), s).toBe(false);
     }
+    // 시안 2(2026-12-29): 영문 화면에는 견적 입력칸이 없다 — 첫 단계가 사이트 접수를 안내하면 틀린 말이다.
+    expect(flow.stepsEn[0]).toBe("Request a quote (email or phone)");
   });
 
   // 리뷰 P2-5: 계약금은 이용 절차 두 문장(ko·en)에 숫자로 따로 적혀 있다. 대금 지급의 원장 값(PAYMENT.depositKrw)이 바뀌면 함께 바뀌어야 한다.

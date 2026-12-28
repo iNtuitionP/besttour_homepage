@@ -14,7 +14,7 @@
  *       (취소·환불·계약금) 고지가 사이트에서 닿아야 한다.
  *
  * header 플래그 — 위 메뉴(PC 머리글 · 휴대폰 메뉴 패널)에 나오는가
- *   위 메뉴 순서 = 이 배열에서 header:true 인 항목의 순서다(HEADER_MENU). 푸터는 group 별 열로 나눈다(MENU_BY_GROUP).
+ *   위 메뉴 순서 = 이 배열에서 header:true 인 항목의 순서다(headerMenu). 푸터는 group 별 열로 나눈다(MENU_BY_GROUP).
  *
  * ready 플래그 규약
  *   ready 는 "지금 링크해도 404 가 아니다"를 뜻한다. **라우트 파일이 있는지 런타임에 뒤지지 않고**
@@ -68,15 +68,17 @@ export const LEGACY_MENU: readonly MenuItem[] = [
   { key: "blog", labelKo: "네이버 블로그", href: NAVER_BLOG_URL, external: true, ready: false, header: true, group: "support" },
 ] as const;
 
-/** 위 메뉴(PC 머리글 · 휴대폰 메뉴 패널) — header:true 만, 순서 유지 (P7-6). */
-export const HEADER_MENU: readonly MenuItem[] = LEGACY_MENU.filter((m) => m.header);
+/** 영문 화면에서는 예약확인을 뺀다 — 해외 문의는 메일로 받아서(사장님 요청 2026-12-27) 온라인으로 조회할 접수가 없다. 페이지는 그대로다. */
+const shownIn = (m: MenuItem, locale: string) => !(locale === "en" && m.key === "reservationCheck");
 
-/**
- * 푸터 '메뉴' 열 (시안 7 · 2026-12-28 사용자 컨펌) — 고객센터 열(support)에 없는 나머지 전부: 회사소개 · 차량소개·보험내용 · 견적요청 · 예약확인.
- * 영문 화면에서는 예약확인을 뺀다 — 해외 문의는 메일로 받기로 해서(사장님 요청 2026-12-27) 온라인으로 조회할 접수가 없다. 페이지는 그대로다.
- */
+/** 위 메뉴(PC 머리글 · 휴대폰 메뉴 패널) — header:true 만, 순서 유지 (P7-6). */
+export function headerMenu(locale: string): readonly MenuItem[] {
+  return LEGACY_MENU.filter((m) => m.header && shownIn(m, locale));
+}
+
+/** 푸터 '메뉴' 열 (시안 7 · 2026-12-28 사용자 컨펌) — 고객센터 열(support)에 없는 나머지 전부: 회사소개 · 차량소개·보험내용 · 견적요청 · 예약확인. */
 export function footerMenu(locale: string): readonly MenuItem[] {
-  return LEGACY_MENU.filter((m) => m.group !== "support" && !(locale === "en" && m.key === "reservationCheck"));
+  return LEGACY_MENU.filter((m) => m.group !== "support" && shownIn(m, locale));
 }
 
 /** 그 그룹의 항목만, 순서 유지. 푸터 고객센터 열 = support. */

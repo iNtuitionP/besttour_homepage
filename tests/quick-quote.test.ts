@@ -32,6 +32,7 @@ vi.mock("@/i18n/navigation", () => ({
 }));
 vi.mock("next/script", () => ({ default: () => null }));
 
+import { EmailQuote } from "@/components/home/EmailQuote";
 import { QuoteWidget } from "@/components/home/QuoteWidget";
 import type { ConsentText } from "@/components/quote/ConsentBlock";
 import { F, G } from "@/components/quote/fields";
@@ -942,48 +943,43 @@ describe("8. 수정 라운드 — 토큰 재발급 · 배경 inert · 성공 뒤
   });
 });
 
-// 2026-10-28 사장님 요청: 해외 손님은 문자가 국제 문자로 가서 주고받기 어렵다 → 영문 화면 위젯 맨 위에 이메일 안내 한 줄.
-// 그리고 기본 출발지를 서울로(시·군·구 칸이 처음부터 보이게) · 기본 도착지는 인천공항(서울 → 인천공항 = 샌딩, 사용자 승인).
-describe("8. 영문 이메일 안내 · 기본 출발지 (2026-10-28)", () => {
-  const widgetProps = (locale: "ko" | "en", intlEmail: string | null) => ({
+// 2026-10-28 사장님 요청: 기본 출발지를 서울로(시·군·구 칸이 처음부터 보이게) · 기본 도착지는 인천공항(서울 → 인천공항 = 샌딩, 사용자 승인).
+// 같은 날의 "영문 화면 위젯 맨 위 이메일 안내 한 줄" 은 2026-12-28 시안 2 로 바뀌었다 — 영문 화면은 위젯을 걷고 회사 메일 주소를 크게 보인다.
+describe("8. 영문은 메일로 접수 · 기본 출발지", () => {
+  const widgetProps = (locale: "ko" | "en") => ({
     labels: { widget: "W", title: "T", sub: "S", origin: "O", dest: "D", date: "DD", returnDate: "RD", departTime: "DT", returnTime: "RT", pax: "P", cta: "C" },
     groups: [{ label: "G", options: [{ value: "ICN", label: "Incheon Airport" }, { value: "SEL", label: "Seoul" }] }],
     defaults: { origin: "SEL", dest: "ICN" },
     locale,
-    intlEmail,
     legal: LEGAL,
     turnstileSiteKey: "site-key",
     turnstileAction: "reserve",
   });
 
-  test("en 문안 — 짧은 버전 그대로(사용자 선택) · 이메일은 자리표시자로만", () => {
-    const w = (en as { home: { hero: { widget: Record<string, string> } } }).home.hero.widget;
-    expect(w.intlNotice).toBe("For international inquiries, please email us at <mail>{email}</mail>.");
+  test("영문 칸 — 제목 · 회사 메일 링크 하나 · 안내 한 줄, 입력칸·버튼 없음 · 같은 #quote 자리", () => {
+    const copy = (en as { home: { hero: { email: { title: string; guide: string } } } }).home.hero.email;
+    expect(copy).toEqual({ title: "Request a quote by email", guide: "Please include your travel dates, route and group size." });
+    const html = renderToStaticMarkup(createElement(EmailQuote, { ...copy, email: COMPANY.email }));
+    expect(html).toMatch(/^<aside[^>]*id="quote"/);
+    expect(html).toContain(`href="mailto:${COMPANY.email}">${COMPANY.email}</a>`);
+    expect(html.match(/<a /g)).toHaveLength(1);
+    expect(html).toContain(`>${copy.title}</h2>`);
+    expect(html).toContain(`>${copy.guide}</p>`);
+    expect(html).not.toMatch(/<(input|select|button|form)\b/);
   });
 
-  test("intlEmail 을 받으면 제목 위에 안내 한 줄 · mailto 링크 하나", () => {
-    const html = withIntl(createElement(QuoteWidget, widgetProps("en", COMPANY.email)), "en");
-    const line = html.match(/<p[^>]*data-testid="quote-intl-notice"[^>]*>([\s\S]*?)<\/p>/);
-    expect(line, "안내 줄").not.toBeNull();
-    expect(line![1]).toContain("For international inquiries, please email us at ");
-    expect(line![1]).toContain(`<a href="mailto:${COMPANY.email}">${COMPANY.email}</a>`);
-    expect(html.indexOf('data-testid="quote-intl-notice"')).toBeLessThan(html.indexOf("<h2"));
+  test("한국어 위젯에는 메일 안내가 없다", () => {
+    expect(withIntl(createElement(QuoteWidget, widgetProps("ko")))).not.toContain("mailto:");
   });
 
-  test("intlEmail 이 null 이면 안내 줄이 없다 (한국어 화면)", () => {
-    const html = withIntl(createElement(QuoteWidget, widgetProps("ko", null)));
-    expect(html).not.toContain("quote-intl-notice");
-    expect(html).not.toContain("mailto:");
-  });
-
-  test("Hero — 영문에서만 회사 메일을 넘기고, 기본값은 출발 서울 · 도착 인천공항", () => {
+  test("Hero — 영문이면 메일 칸, 아니면 간편 견적 · 기본값은 출발 서울 · 도착 인천공항", () => {
     const hero = codeOf("components/home/Hero.tsx");
-    expect(hero).toMatch(/intlEmail=\{locale === "en" \? COMPANY\.email : null\}/);
+    expect(hero).toMatch(/locale === "en" \? \(\s*<EmailQuote [^>]*email=\{COMPANY\.email\} \/>\s*\) : \(\s*<QuoteWidget/);
     expect(hero).toMatch(/defaults=\{\{ origin: "SEL", dest: AIRPORT_CODE \}\}/);
   });
 
   test("기본 출발지 서울은 첫 화면부터 시·군·구 칸이 보인다 (ko)", () => {
-    const html = withIntl(createElement(QuoteWidget, widgetProps("ko", null)));
+    const html = withIntl(createElement(QuoteWidget, widgetProps("ko")));
     expect(html).toMatch(/<select[^>]*data-testid="quote-origin-sigungu"/);
     // 도착 인천공항은 하위가 없다 — 두 번째 칸 없음
     expect(html).not.toContain('data-testid="quote-dest-sigungu"');
