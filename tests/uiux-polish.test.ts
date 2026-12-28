@@ -723,7 +723,7 @@ describe("7-b. 전화 — 영문 화면은 +82 표기(원장 값은 그대로, �
     const notice = codeOf("components/home/NoticeSection.tsx");
     expect(notice).toMatch(/localPhone\(\s*COMPANY\.fax\s*,\s*locale\s*\)/);
     expect(codeOf("app/[locale]/(site)/about/page.tsx")).toMatch(/localPhone\(\s*COMPANY\.fax\s*,\s*locale\s*\)/);
-    expect(codeOf("app/[locale]/(legal)/guide/page.tsx")).toMatch(/localPhone\(/);
+    expect(codeOf("app/[locale]/(site)/guide/page.tsx")).toMatch(/localPhone\(/);
     expect(codeOf("app/[locale]/(legal)/privacy/page.tsx")).toMatch(/localPhone\(\s*COMPANY\.privacyOfficer\.phone\s*,\s*locale\s*\)/);
   });
 });

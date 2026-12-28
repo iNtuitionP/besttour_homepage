@@ -30,7 +30,7 @@
   margin: var(--space-stack-sm) 0 0;
   font-size: 14px;
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .help a {
   font-weight: 800;
@@ -91,7 +91,7 @@
   border-radius: var(--radius-chip);
   border: 1.5px solid var(--border-decorative);
   background: var(--bg-subtle);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-size: 13.5px;
   font-weight: 800;
   letter-spacing: 0.02em;
@@ -150,7 +150,7 @@
 .rows dt {
   margin: 0;
   font-weight: 800;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .rows dd {
   margin: 0;

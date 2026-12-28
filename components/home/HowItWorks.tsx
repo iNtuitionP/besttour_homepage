@@ -11,7 +11,7 @@
  * 원문이 정본), 그 밖은 원장 steps 그대로 — 단계 목록에는 lang 을 달지 않는다(en 은 영문이다). 산정 기준은 원장 한국어 그대로라
  * 그 줄에만 lang="ko" 를 달고, 컨트롤러 확정 안내(OfficialKoreanNotice — "아래 한국어가 정본")는 **그 줄 바로 위**에 둔다
  * (영문 단계 위에 두면 안내가 영문을 가리킨다). ko 화면에서는 안내가 렌더되지 않는다(tests/how-it-works.test.ts KO_GOLDEN).
- * 섹션 머리(eyebrow·제목·설명)는 messages home.how.
+ * 섹션 머리(eyebrow·제목)는 messages home.how. 제목 옆 설명 두 문장은 2026-12-28 사용자 메모("작은 회색 설명 다 없애 달라")로 지웠다.
  */
 import { getLocale, getTranslations } from "next-intl/server";
 
@@ -38,19 +38,7 @@ export async function HowItWorks() {
   return (
     <section className={`${h.section} ${h.toneWhite}`} aria-labelledby="how-h" data-section="how">
       <div className={h.wrap}>
-        {/* OF2-A(5): 설명은 두 문장 — 첫 문장 뒤에서 줄이 바뀐다(ko·en 같은 자리) */}
-        <SectionHead
-          id="how-h"
-          eyebrow={t("eyebrow")}
-          title={t.rich("title", RICH)}
-          desc={
-            <>
-              {t("descLead")}
-              <br />
-              {t("descBody")}
-            </>
-          }
-        />
+        <SectionHead id="how-h" eyebrow={t("eyebrow")} title={t.rich("title", RICH)} />
 
         <ol className={s.steps} data-testid="how-steps">
           {steps.map((step, i) => (

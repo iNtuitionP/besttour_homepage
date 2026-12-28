@@ -62,13 +62,14 @@ describe("1. 공개 카탈로그 — admin.* 를 뺀 모든 값", () => {
     expect(hits).toEqual([]);
   });
 
-  test("P7-7 에서 바꾼 세 자리 — 새 문구 그대로", () => {
+  // P7-7 에서 바꾼 세 자리(위젯 부제 ko·en · 모달 요약 안내)는 2026-12-28 사용자 메모로 문구째 지웠다.
+  test("P7-7 에서 바꾼 세 자리 — 지금은 문구가 없다", () => {
     const pick = (cat: Record<string, unknown>, dotted: string) =>
       dotted.split(".").reduce<unknown>((o, k) => (o as Record<string, unknown>)[k], cat);
-    // T2-2(2026-10-10, 사장님 요청 7 · 결정 3-7): 어미만 verbatim 과 같게 '연락드립니다' → '연락드리겠습니다'. "사장님" 0 은 그대로다.
-    expect(pick(ko, "home.hero.widget.sub")).toBe("일정과 인원을 남겨 주시면 확인 후 연락드리겠습니다");
-    expect(pick(ko, "quote.modal.summaryHint")).toBe("차량 종류·출발 시각 등은 전화로 확인해 드립니다.");
-    expect(pick(en, "home.hero.widget.sub")).toBe("Leave your dates and group size, and we will review them and contact you");
+    for (const cat of [ko, en]) {
+      expect(pick(cat, "home.hero.widget.sub")).toBeUndefined();
+      expect(pick(cat, "quote.modal.summaryHint")).toBeUndefined();
+    }
   });
 });
 

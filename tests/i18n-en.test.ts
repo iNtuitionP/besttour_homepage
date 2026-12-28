@@ -442,7 +442,7 @@ const LEDGER_ON_EN: ReadonlyArray<{ file: string; refs: readonly string[]; scree
   // P1-7 R2: /en/guide 대금 지급 절에 입금 계좌·관계사 고지(RELATED_COMPANY.note), 청약철회 고지는 영문 번역본(noticeEn) + 한국어 원문.
   // OF-T2-3: 취소·환불 절은 판 고르기(refundPolicyAt · 시행일 전 '변경 예정' 은 upcomingRefundPolicy)로 원장을 읽고, 머리·예고는 한국어 틀
   // (refundChangeTexts("ko") — 본문 lang="ko"). 예고와 개정 고지는 en 화면에서 영문 번역(lang="en")을 먼저 싣는다.
-  { file: "app/[locale]/(legal)/guide/page.tsx", screen: "/en/guide 본문 전체(P1-7: 취소·환불 절 아래 청약철회 제한 고지 · R2: 대금 지급 절에 입금 주체 · OF-T2-3: 시행일 전 변경 예정 묶음)", notice: true, refs: ["COMPANY[]", "DISPUTE", "GUIDE_SECTIONS", "INSURANCE", "LEGAL_LABELS", "MINORS", "PAYMENT", "QUOTE_BASIS", "RELATED_COMPANY", "VERBATIM", "refundChangeTexts(ko)", "refundPolicyAt", "upcomingRefundPolicy"] },
+  { file: "app/[locale]/(site)/guide/page.tsx", screen: "/en/guide 본문 전체(P1-7: 취소·환불 절 아래 청약철회 제한 고지 · R2: 대금 지급 절에 입금 주체 · OF-T2-3: 시행일 전 변경 예정 묶음)", notice: true, refs: ["COMPANY[]", "DISPUTE", "GUIDE_SECTIONS", "INSURANCE", "LEGAL_LABELS", "MINORS", "PAYMENT", "QUOTE_BASIS", "RELATED_COMPANY", "VERBATIM", "refundChangeTexts(ko)", "refundPolicyAt", "upcomingRefundPolicy"] },
   // P1-7 R2: 방문 통계 국외이전 항목(VISITOR_STATS_TRANSFER)을 따로 두고 그 바로 아래 거부 버튼(라벨은 영문).
   { file: "app/[locale]/(legal)/privacy/page.tsx", screen: "/en/privacy 본문 전체", notice: true, refs: ["COMPANY.privacyOfficer", "LEGAL_LABELS", "OVERSEAS_TRANSFERS", "PRIVACY_NOTICE", "PRIVACY_POLICY_SECTIONS", "PROCESSORS", "VISITOR_STATS_TRANSFER"] },
   // R3 [P2-F]: 제7조(취소 및 환불) 아래에 CANCELLATION.scope(규정의 적용 범위 — 고객 사정 취소 · 법정 권리 보존)를 붙였다.
@@ -460,7 +460,6 @@ const LEDGER_ON_EN: ReadonlyArray<{ file: string; refs: readonly string[]; scree
   { file: "components/home/HowItWorks.tsx", screen: "/en 이용 방법 — 산정 기준 한 줄(4단계는 원장 stepsEn 영문)", notice: true, refs: ["GUIDE_SECTIONS", "QUOTE_BASIS"] },
   // OF2-A(4): 홈 접수 현황 아래 공개 고지를 지웠다 — components/home/RecentFeed.tsx 는 한국어 원장을 더 이상 읽지 않는다(행 삭제).
   // 같은 고지는 /en 견적 모달(components/home/Hero.tsx · 위 행)과 /en/privacy 에 남는다.
-  { file: "components/home/TrustBar.tsx", screen: "/en 신뢰 지표 — 통신판매업 신고번호 · 법인 상호", notice: false, refs: ["COMPANY.legalName", "COMPANY.mailOrderNo"] },
   // P1-7: 계좌는 COMPANY.bankAccount 에서 PAYMENT.accountLine(관계사 명의)으로 옮겼다.
   { file: "components/layout/Footer.tsx", screen: "/en/* 푸터 사업자 정보", notice: true, refs: ["COMPANY.address", "COMPANY.branchAddress", "COMPANY.legalName", "COMPANY.mailOrderIssuer", "COMPANY.mailOrderNo", "COMPANY.privacyOfficer", "PAYMENT", "RELATED_COMPANY"] },
 ];

@@ -26,7 +26,7 @@ export async function GallerySection({ items }: { items: readonly GalleryItem[] 
   return (
     <section id="gallery" className={`${h.section} ${h.toneLav}`} aria-labelledby="gallery-h" data-section="gallery">
       <div className={h.wrap}>
-        <SectionHead id="gallery-h" eyebrow={t("eyebrow")} title={t.rich("title", RICH)} desc={t("desc")} />
+        <SectionHead id="gallery-h" eyebrow={t("eyebrow")} title={t.rich("title", RICH)} />
 
         <GalleryGrid pictures={pictures} />
 

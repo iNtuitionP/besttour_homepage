@@ -51,7 +51,6 @@ const COPY: RouteExplorerCopy = {
   empty: "EMPTY",
   showAll: "SHOW-ALL",
   showLess: "SHOW-LESS",
-  moreHints: Array.from({ length: 17 }, (_, n) => (n === 0 ? "" : `MORE-${n}`)),
 };
 
 function renderExplorer(tips: RouteTip[], copy: RouteExplorerCopy = COPY, collapse?: boolean): string {
@@ -299,8 +298,9 @@ describe("RouteExplorer — 첫 화면(SSR)", () => {
     expect(m![1]).not.toMatch(/display\s*:\s*none|visibility\s*:\s*hidden/);
   });
 
-  test("안내 줄: 가려진 개수(10)", () => {
-    expect(html).toContain("MORE-10");
+  test("카드가 가려져 있어도 회색 안내 줄은 없다 (2026-12-28 사용자 메모)", () => {
+    expect(html).toContain("data-offscreen");
+    expect(html).not.toContain('data-testid="krmap-more"');
   });
 
   test("'노선 전체 보기' 토글: button · aria-expanded=false · aria-controls 가 목록 id", () => {
@@ -325,9 +325,8 @@ describe("RouteExplorer — 첫 화면(SSR)", () => {
     expect(html).toContain('data-testid="cta-slot"');
   });
 
-  test("노선이 6개 이하면 안내 줄·토글이 없다", () => {
+  test("노선이 6개 이하면 토글이 없다", () => {
     const few = renderExplorer(tips.slice(0, 4));
-    expect(few).not.toContain("MORE-");
     expect(few).not.toContain("<button");
     expect(few).not.toContain("data-offscreen");
   });
@@ -351,10 +350,8 @@ describe("RouteExplorer collapse={false} (P7-6 이후 쓰는 화면 없음 — �
     expect(attrValues(html, /<li[^>]*data-card="(\d+)"/g)).toHaveLength(16);
     expect(html).not.toContain("data-offscreen");
   });
-  test("안내 줄·토글 없음", () => {
-    expect(html).not.toContain("MORE-");
+  test("토글 없음", () => {
     expect(html).not.toContain("<button");
-    expect(html).not.toContain('data-testid="krmap-more"');
   });
   test("지도 선 히트 영역 16 은 그대로 (말풍선 유지)", () => {
     expect(attrValues(html, /<path[^>]*data-hit=""[^>]*data-route="(\d+)"/g)).toHaveLength(16);
@@ -418,13 +415,12 @@ describe("KrMap 서버 조립", () => {
     expect(read("components/KrMap/route-tips.ts")).toMatch(/formatPriceKrwEn\(.*\)\s*:\s*formatPriceKrw\(/);
   });
 
-  test("messages home.krmap 새 키가 ko·en 모두 있다 (moreHint 는 {count})", () => {
+  test("messages home.krmap 토글 키가 ko·en 모두 있다", () => {
     for (const loc of ["ko", "en"]) {
       const m = JSON.parse(read(`messages/${loc}.json`)) as { home: { krmap: Record<string, string> } };
-      for (const k of ["moreHint", "showAll", "showLess"]) {
+      for (const k of ["showAll", "showLess"]) {
         expect(typeof m.home.krmap[k], `${loc} home.krmap.${k}`).toBe("string");
       }
-      expect(m.home.krmap.moreHint).toContain("{count}");
     }
   });
 

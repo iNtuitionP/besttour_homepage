@@ -71,7 +71,15 @@ export const LEGACY_MENU: readonly MenuItem[] = [
 /** 위 메뉴(PC 머리글 · 휴대폰 메뉴 패널) — header:true 만, 순서 유지 (P7-6). */
 export const HEADER_MENU: readonly MenuItem[] = LEGACY_MENU.filter((m) => m.header);
 
-/** 그 그룹의 항목만, 순서 유지. 푸터가 열을 나눌 때 쓴다(회사 열 = company · 고객센터 열 = support). */
+/**
+ * 푸터 '메뉴' 열 (시안 7 · 2026-12-28 사용자 컨펌) — 고객센터 열(support)에 없는 나머지 전부: 회사소개 · 차량소개·보험내용 · 견적요청 · 예약확인.
+ * 영문 화면에서는 예약확인을 뺀다 — 해외 문의는 메일로 받기로 해서(사장님 요청 2026-12-27) 온라인으로 조회할 접수가 없다. 페이지는 그대로다.
+ */
+export function footerMenu(locale: string): readonly MenuItem[] {
+  return LEGACY_MENU.filter((m) => m.group !== "support" && !(locale === "en" && m.key === "reservationCheck"));
+}
+
+/** 그 그룹의 항목만, 순서 유지. 푸터 고객센터 열 = support. */
 export const MENU_BY_GROUP: Readonly<Record<MenuGroup, readonly MenuItem[]>> = {
   company: LEGACY_MENU.filter((m) => m.group === "company"),
   fleet: LEGACY_MENU.filter((m) => m.group === "fleet"),

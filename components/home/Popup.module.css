@@ -117,11 +117,12 @@
 }
 
 /* 사진 — 원래 비율 그대로, 잘리지 않는다(예전: 16:9 틀에 꽉 채우기라 세로 포스터의 위아래가 잘렸다 · OF3-J).
- * 너비는 창에 맞추고 높이는 비율대로 · 최대 높이(일반 팝업은 화면 절반, 사진만 팝업은 위 규칙)를 넘으면 contain 이 줄여 보여 준다(남는 양옆은 어두운 바탕). */
+ * 너비는 창에 맞추고 높이는 비율대로 · 최대 높이(일반 팝업은 화면 절반, 사진만 팝업은 위 규칙)를 넘으면 contain 이 줄여 보여 준다(남는 양옆은 옅은 바탕).
+ * 시안 6(2026-12-28): 서버가 읽은 사진 크기(width/height 속성)로 사진이 오기 전부터 같은 높이를 비워 둔다 — 그동안 이 옅은 바탕이 보인다. */
 .ph {
   display: flex;
   justify-content: center;
-  background: var(--bg-inverse);
+  background: var(--bg-subtle);
 }
 .phImg {
   display: block;
@@ -148,7 +149,7 @@
   margin: var(--space-stack-sm) 0 0;
   font-size: 14px;
   line-height: 1.75;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 /* T3-4 — 본문 제한 서식(RichText: p · h3 · h4 · ul · strong · em). 줄바꿈은 <br> 로 온다 */
 .body p,
@@ -197,7 +198,7 @@
   gap: var(--space-inline-xs);
   min-height: var(--size-target-min);
   font-size: 13px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   cursor: pointer;
 }
 .chk input {

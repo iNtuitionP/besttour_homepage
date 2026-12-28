@@ -11,7 +11,7 @@
  *         <RouteTooltip/>           ← 선 hover/탭 말풍선 (P2-9)
  *       (골드 범례 figcaption 은 사장님 요청 10 으로 없앴다)
  *     <RouteCards/>                ← 카드 16장(정보 층) — 지도 높이를 넘는 카드는 visually-hidden
- *     안내 줄 · "노선 전체 보기" 토글 · 견적 CTA
+ *     "노선 전체 보기" 토글 · 견적 CTA
  *   <p .notice>VERBATIM.showcaseNotice</p>
  *
  * P2-9 (사용자 지시 2026-09-27): 카드는 지도 높이만큼만, 나머지는 지도 선 hover/탭 말풍선. 목업 variant-08 과 다르다
@@ -45,7 +45,7 @@ export interface KrMapProps {
   /** SVG title/desc id 접두사. */
   id?: string;
   /**
-   * 카드 칸을 지도 높이에 맞춰 접을지(P2-9). 기본 true(홈). false — 카드 전부 펼침, 안내 줄·토글 없음
+   * 카드 칸을 지도 높이에 맞춰 접을지(P2-9). 기본 true(홈). false — 카드 전부 펼침, 토글 없음
    * (쓰던 곳은 /fares 였고 P7-6 에서 페이지째 지웠다. 지금 false 를 넘기는 화면은 없다 — 홈 동작을 건드리지 않으려 prop 은 남긴다)
    * (컨트롤러 결정 2026-09-27). 지도 선 hover/탭 말풍선은 어느 쪽이든 동작한다.
    */
@@ -72,7 +72,6 @@ export async function KrMap({ routes, labels, id = "krmap", collapse = true }: K
           empty: t("empty"),
           showAll: t("showAll", { count: total }),
           showLess: t("showLess"),
-          moreHints: Array.from({ length: plain.length + 1 }, (_, n) => (n === 0 ? "" : t("moreHint", { count: String(n) }))),
         }}
         cta={
           // 견적은 홈 히어로의 견적 폼(#quote — P3-8 이 앵커를 붙인다)으로. en 은 /en#quote.

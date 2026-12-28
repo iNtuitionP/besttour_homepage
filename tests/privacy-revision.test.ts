@@ -235,7 +235,7 @@ describe("5. /privacy ISR · 소스 연결", () => {
   test("revalidate = 600 (/guide 와 같은 주기) — 시행일에 저절로 바뀐다", () => {
     expect(privacyRevalidate).toBe(600);
     expect(codeOf("app/[locale]/(legal)/privacy/page.tsx")).toMatch(/export const revalidate = 600;/);
-    expect(codeOf("app/[locale]/(legal)/guide/page.tsx")).toMatch(/export const revalidate = 600;/);
+    expect(codeOf("app/[locale]/(site)/guide/page.tsx")).toMatch(/export const revalidate = 600;/);
   });
 
   test("페이지는 헬퍼(privacyRevisionActive · privacyEffectiveDate)와 원장 상수를 쓴다 — 날짜 비교를 직접 하지 않는다", () => {

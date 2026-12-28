@@ -260,17 +260,9 @@
   color: var(--text-primary);
 }
 
-/* ── 가려진 카드 안내 · 전체 보기 토글 (P2-9) ─────────────────────────── */
-.more {
-  margin: var(--space-stack-sm) 0 0;
-  font-size: 13px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-  word-break: keep-all;
-}
-
+/* ── 전체 보기 토글 (P2-9) — 그 위의 회색 안내 줄은 2026-12-28 사용자 메모로 지웠다 ── */
 .toggle {
-  margin-top: var(--space-stack-xs);
+  margin-top: var(--space-stack-sm);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -347,7 +339,7 @@
   font-size: 14px;
   line-height: 1.6;
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* ── 고지 (verbatim) ──────────────────────────────────────────────────── */
@@ -360,5 +352,5 @@
   font-size: 12.5px;
   line-height: 1.7;
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }

@@ -25,9 +25,10 @@
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 14.5px;
+  font-size: 16px;
   font-weight: 700;
   line-height: 1.25;
+  letter-spacing: -0.03em;
   text-align: left;
   cursor: pointer;
   outline: none;
@@ -38,6 +39,13 @@
 }
 .value {
   min-width: 0;
+  white-space: nowrap;
+}
+/* 두 칸 배치인 좁은 폰(360~411px)에서는 "12월 31일 (금)" 과 달력 그림이 한 줄에 같이 못 들어간다(실측 7~15px 부족) — 날짜를 고른 뒤에는 그림을 접는다. */
+@media (min-width: 360px) and (max-width: 411px) {
+  .value + .icon {
+    display: none;
+  }
 }
 .placeholder {
   min-width: 0;

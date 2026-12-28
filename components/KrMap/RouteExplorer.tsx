@@ -30,8 +30,6 @@ export interface RouteExplorerCopy {
   showAll: string;
   /** 토글 — 접기. */
   showLess: string;
-  /** 안내 줄 — moreHints[n] = 가려진 카드가 n 개일 때의 문장(서버가 ICU 로 미리 만든다). [0] 은 빈 문자열. */
-  moreHints: readonly string[];
 }
 
 export interface RouteExplorerProps {
@@ -44,8 +42,8 @@ export interface RouteExplorerProps {
   tips: readonly RouteTip[];
   copy: RouteExplorerCopy;
   /**
-   * true(기본, 홈) — 카드 칸을 지도 높이에 맞춰 접고 안내 줄·토글을 둔다.
-   * false — 16장 전부 펼침, 안내 줄·토글·측정 없음. 지도 선 말풍선은 그대로.
+   * true(기본, 홈) — 카드 칸을 지도 높이에 맞춰 접고 토글을 둔다.
+   * false — 16장 전부 펼침, 토글·측정 없음. 지도 선 말풍선은 그대로.
    *   쓰던 곳은 /fares 였다(P7-6 에서 페이지째 삭제) — 지금 false 를 넘기는 화면은 없다. 홈 동작을 건드리지 않으려 분기를 남긴다.
    */
   collapse?: boolean;
@@ -101,7 +99,7 @@ export function RouteExplorer({ map, labels, cta, tips, copy, collapse = true }:
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(measure);
     });
-    // 프레임(지도 크기) · 목록(폭 → 카드 줄바꿈) · 칸 전체(안내 줄이 생기고 사라짐)
+    // 프레임(지도 크기) · 목록(폭 → 카드 줄바꿈) · 칸 전체(토글이 생기고 사라짐)
     ro.observe(frame);
     ro.observe(list);
     ro.observe(column);
@@ -205,13 +203,6 @@ export function RouteExplorer({ map, labels, cta, tips, copy, collapse = true }:
             listRef={setListRef}
           />
         )}
-
-        {!state.expanded && hiddenCount > 0 ? (
-          // 마우스·터치 안내 — 스크린리더는 가려진 카드까지 목록에서 이미 읽으므로 이 줄은 건너뛴다.
-          <p className={s.more} aria-hidden="true" data-testid="krmap-more">
-            {copy.moreHints[hiddenCount] ?? ""}
-          </p>
-        ) : null}
 
         {showToggle ? (
           <button

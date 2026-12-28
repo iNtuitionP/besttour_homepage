@@ -54,7 +54,7 @@
   margin: var(--space-stack-xs) 0 0;
   font-size: 15.5px;
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* ── 카드 ─────────────────────────────────────────────────────────────── */
@@ -144,15 +144,6 @@
   letter-spacing: 0.02em;
   background: var(--action-primary-bg);
   color: var(--action-primary-fg);
-}
-.fhint {
-  margin: 0 0 var(--space-stack-xs);
-  font-size: 14px;
-  line-height: 1.6;
-  color: var(--text-secondary);
-}
-.fhint b {
-  color: var(--text-primary);
 }
 
 .control {
@@ -275,7 +266,7 @@ textarea.control {
 .consentKey dt {
   margin-right: var(--space-inline-xs);
   font-weight: 800;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .consentKey dd {
   margin: 0;
@@ -320,7 +311,7 @@ textarea.control {
   margin: var(--space-stack-xs) 0 0;
   font-size: 13px;
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .consentLink {
   display: inline-flex;
@@ -414,7 +405,7 @@ textarea.control {
   margin: var(--space-stack-xs) 0 0;
   font-size: 12.5px;
   font-weight: 800;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 /* 취소·환불 2단계 — 언제(왼쪽) · 환불(오른쪽, 굵게). 좁은 화면에서는 "언제" 칸만 줄바꿈한다. */
 .tiers {
@@ -443,7 +434,7 @@ textarea.control {
   margin: var(--space-stack-xs) 0 0;
   font-size: 12.5px;
   line-height: 1.55;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 /* 적용 범위 — 표 묶음(2단계 → 날짜 기준) 바로 아래. 표('계약금 환불 불가')가 무조건으로 읽히지 않게 하는 문장이라
  * 본문 크기·본문색으로 둔다(리뷰 P2-3 · P1-7 R3 [P2-F]) — 보조 글씨로 낮추지 않는다. */
@@ -601,7 +592,7 @@ textarea.control {
   margin: var(--space-stack-md) 0 0;
   font-size: 14.5px;
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .doneNote {
   margin: var(--space-stack-md) 0 0;
@@ -618,7 +609,7 @@ textarea.control {
   margin: var(--space-stack-sm) 0 0;
   font-size: 14.5px;
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -41,7 +41,7 @@ vi.mock("next-intl/server", async () => {
 
 import { NextIntlClientProvider } from "next-intl";
 
-import GuidePage from "@/app/[locale]/(legal)/guide/page";
+import GuidePage from "@/app/[locale]/(site)/guide/page";
 import { Hero } from "@/components/home/Hero";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { QuoteWidget } from "@/components/home/QuoteWidget";
@@ -202,7 +202,7 @@ describe.each(["ko", "en"] as const)("2-a. 지운 자리 (%s) — 푸터 · 홈 
     const box = block(tree, (el) => el.props["data-testid"] === "verbatim", "/guide 안내 상자");
     expect(box).not.toContain(esc(VERBATIM.bookingNotice));
     expect(count(box, esc(VERBATIM.showcaseNotice))).toBe(1);
-    const src = codeOf("app/[locale]/(legal)/guide/page.tsx");
+    const src = codeOf("app/[locale]/(site)/guide/page.tsx");
     expect(src).not.toMatch(/VERBATIM\.bookingNotice/);
     expect(src).toMatch(/VERBATIM\.showcaseNotice/);
     expect(src).toMatch(/PAYMENT\.line/);
@@ -361,9 +361,10 @@ describe("3. 카탈로그", () => {
     expect(publicLeaves(en).filter(([, v]) => /\bVAT\b|parking fee/i.test(v))).toEqual([]);
   });
 
-  test("위젯 부제 — ko '…확인 후 연락드리겠습니다' · en 은 같은 뜻(검토 후 연락)", () => {
-    expect(at(ko, "home.hero.widget.sub")).toBe("일정과 인원을 남겨 주시면 확인 후 연락드리겠습니다");
-    expect(at(en, "home.hero.widget.sub")).toBe("Leave your dates and group size, and we will review them and contact you");
+  // 2026-12-28 사용자 메모("작은 회색 설명 다 없애 달라") — 위젯 부제를 지웠다.
+  test("위젯 부제 — ko·en 모두 없다", () => {
+    expect(at(ko, "home.hero.widget.sub")).toBeUndefined();
+    expect(at(en, "home.hero.widget.sub")).toBeUndefined();
   });
 });
 
@@ -379,7 +380,7 @@ describe("5. 대금 지급 줄(요청 20) — 견적 모달('자세히 보기' �
   });
 
   test("/guide 소스가 대금 지급 줄과 계좌 줄을 렌더한다", () => {
-    const src = codeOf("app/[locale]/(legal)/guide/page.tsx");
+    const src = codeOf("app/[locale]/(site)/guide/page.tsx");
     expect(src).toMatch(/PAYMENT\.line/);
     expect(src).toMatch(/PAYMENT\.accountLine/);
   });

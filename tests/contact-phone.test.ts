@@ -49,7 +49,7 @@ vi.mock("next-intl/server", async () => {
   };
 });
 
-import GuidePage from "@/app/[locale]/(legal)/guide/page";
+import GuidePage from "@/app/[locale]/(site)/guide/page";
 import AboutPage from "@/app/[locale]/(site)/about/page";
 import { NoticeSection } from "@/components/home/NoticeSection";
 import Footer from "@/components/layout/Footer";
@@ -261,7 +261,7 @@ describe("3. 소스 — 전화는 consultPhone, 옛 필드를 읽는 곳 0", () 
     ["components/home/Hero.tsx"],
     ["app/[locale]/(site)/reservation/check/page.tsx"],
     ["app/[locale]/(site)/about/page.tsx"],
-    ["app/[locale]/(legal)/guide/page.tsx"],
+    ["app/[locale]/(site)/guide/page.tsx"],
   ] as const)("%s — consultPhone(locale) 로 번호를 고른다", ([file]) => {
     expect(codeOf(file)).toMatch(/\bconsultPhone\(\s*locale\s*\)/);
   });

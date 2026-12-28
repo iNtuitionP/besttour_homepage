@@ -177,9 +177,6 @@ function CheckRound({ bookingNotice, tel, turnstileSiteKey, turnstileAction, pre
           <label className={q.flabel} htmlFor={id("phone")}>
             {t("form.phoneLabel")} <span className={q.req}>{t("form.required")}</span>
           </label>
-          <p className={q.fhint} id={id("hint-phone")}>
-            {t("form.phoneHint")}
-          </p>
           <input
             ref={phoneRef}
             id={id("phone")}
@@ -190,8 +187,9 @@ function CheckRound({ bookingNotice, tel, turnstileSiteKey, turnstileAction, pre
             onChange={onPhoneChange}
             inputMode="tel"
             autoComplete="tel"
+            placeholder={t("form.phonePlaceholder")}
             aria-invalid={phoneErr ? true : undefined}
-            aria-describedby={phoneErr ? `${id("hint-phone")} ${id("err-phone")}` : id("hint-phone")}
+            aria-describedby={phoneErr ? id("err-phone") : undefined}
             data-testid="reservation-check-phone"
           />
           {phoneErr ? (
@@ -205,9 +203,6 @@ function CheckRound({ bookingNotice, tel, turnstileSiteKey, turnstileAction, pre
           <label className={q.flabel} htmlFor={id("name")}>
             {t("form.nameLabel")} <span className={q.req}>{t("form.required")}</span>
           </label>
-          <p className={q.fhint} id={id("hint-name")}>
-            {t("form.nameHint")}
-          </p>
           <input
             ref={nameRef}
             id={id("name")}
@@ -219,7 +214,7 @@ function CheckRound({ bookingNotice, tel, turnstileSiteKey, turnstileAction, pre
             autoComplete="name"
             maxLength={NAME_MAX_LENGTH}
             aria-invalid={nameErr ? true : undefined}
-            aria-describedby={nameErr ? `${id("hint-name")} ${id("err-name")}` : id("hint-name")}
+            aria-describedby={nameErr ? id("err-name") : undefined}
             data-testid="reservation-check-name"
           />
           {nameErr ? (

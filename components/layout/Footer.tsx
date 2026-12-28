@@ -22,7 +22,8 @@
  *   - 접수 안내 verbatim(VERBATIM.bookingNotice)은 푸터에 두지 않는다(사장님 요청 7 · 결정 3-2, 2026-10-10 · T2-2) — 그 문장은
  *     견적 모달 제출 위 · 완료 화면 · 예약 확인 카드(접수 상태)에만 있다. 모든 쪽에 깔리는 푸터에서는 확정된 예약을 보는 손님에게도 읽힌다.
  *
- * 메뉴 열 (P7-6 사용자 결정): 회사 열 = 회사소개 하나(MENU_BY_GROUP.company) · 고객센터 열 = 공지사항 · 이용안내 · 갤러리
+ * 메뉴 열: 메뉴 = 회사소개 · 차량소개·보험내용 · 견적요청 · 예약확인(footerMenu — 시안 7 · 2026-12-28 사용자 컨펌. P7-6 에서는 회사소개
+ * 하나였다. 영문은 예약확인 없음) · 고객센터 열 = 공지사항 · 이용안내 · 갤러리
  * (+ env 가 있을 때 네이버 블로그 — MENU_BY_GROUP.support). 이용안내는 위 메뉴에서 빠지고 여기에만 남는다(거래조건 고지 접근성).
  *
  * 빈 값 규칙(P1-6 과 동일): 원장 필드가 "" 인 줄은 렌더하지 않는다. 미확인 값을 지어내지 않기로
@@ -42,7 +43,7 @@ import { Link } from "@/i18n/navigation";
 import { consultPhone, hasSeparateMainLine, localPhone, mainPhone } from "@/lib/contact-phone";
 import { koLang, ledgerUi } from "@/lib/i18n/ledger-ui";
 import { COMPANY, LEGAL_LINKS, PAYMENT, RELATED_COMPANY } from "@/lib/legal/disclosures";
-import { LEGACY_MENU, MENU_BY_GROUP } from "@/lib/legacy-menu-map";
+import { footerMenu, LEGACY_MENU, MENU_BY_GROUP } from "@/lib/legacy-menu-map";
 
 import Nav from "./Nav";
 import styles from "./Footer.module.css";
@@ -161,7 +162,7 @@ export default async function Footer() {
           <div className={styles.menuCol}>
             <h2 className={styles.colTitle}>{t("menuHeading")}</h2>
             <Nav
-              items={MENU_BY_GROUP.company}
+              items={footerMenu(locale)}
               labels={menuLabels}
               ariaLabel={t("menuHeading")}
               classes={{ list: styles.menuList, link: styles.menuLink, disabled: styles.menuDisabled }}

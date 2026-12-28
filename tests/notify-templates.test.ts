@@ -644,7 +644,7 @@ describe("6. 원장 단일 출처", () => {
     expect(GUIDE_PATH).toBe("/guide");
     expect(exists("app/[locale]/(site)/reservation/check/page.tsx"), RESERVATION_CHECK_PATH).toBe(true);
     expect(exists("app/admin/(protected)/reservations/[id]/page.tsx"), ADMIN_RESERVATIONS_PATH).toBe(true);
-    expect(exists("app/[locale]/(legal)/guide/page.tsx"), GUIDE_PATH).toBe(true);
+    expect(exists("app/[locale]/(site)/guide/page.tsx"), GUIDE_PATH).toBe(true);
   });
 
   test("순수 모듈 — 서버 지시어·네트워크·DB 0", () => {

@@ -68,7 +68,7 @@ export const LMS_BYTE_LIMIT = 2000;
 /** 예약확인 화면 경로 — app/[locale]/(site)/reservation/check/page.tsx. 휴대폰 번호 + 예약자 이름으로 조회한다(T2-5). */
 export const RESERVATION_CHECK_PATH = "/reservation/check";
 
-/** 이용안내 경로 — app/[locale]/(legal)/guide/page.tsx. 취소·환불 규정과 청약철회 제한 고지 전문이 있다(확정 통지의 링크 — P1-7 R2). */
+/** 이용안내 경로 — app/[locale]/(site)/guide/page.tsx. 취소·환불 규정과 청약철회 제한 고지 전문이 있다(확정 통지의 링크 — P1-7 R2). */
 export const GUIDE_PATH = "/guide";
 
 /** 관리자 예약 목록 경로 — app/admin/(protected)/reservations. 상세는 `${…}/{reservationId}`. */

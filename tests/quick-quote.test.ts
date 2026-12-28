@@ -360,7 +360,7 @@ function withIntl(node: ReactNode, locale: "ko" | "en" = "ko"): string {
   const providerProps = { locale, messages: locale === "en" ? en : ko, timeZone: "Asia/Seoul" } as unknown as Parameters<typeof NextIntlClientProvider>[0];
   return renderToStaticMarkup(createElement(NextIntlClientProvider, providerProps, node));
 }
-function renderForm(formToken: string | null | undefined, siteKey = "site-key"): string {
+function renderForm(formToken: string | null | undefined, siteKey = "site-key", extra: { offline?: boolean; locale?: "ko" | "en" } = {}): string {
   return withIntl(
     createElement(QuickQuoteForm, {
       fields: FIELDS,
@@ -368,6 +368,8 @@ function renderForm(formToken: string | null | undefined, siteKey = "site-key"):
       locale: "ko",
       legal: LEGAL,
       formToken,
+      offline: extra.offline,
+      onRetry: () => {},
       turnstileSiteKey: siteKey,
       turnstileAction: "reserve",
       onEdit: () => {},
@@ -376,6 +378,7 @@ function renderForm(formToken: string | null | undefined, siteKey = "site-key"):
       onStaleToken: () => {},
       titleId: "qq-title",
     }),
+    extra.locale,
   );
 }
 
@@ -386,7 +389,6 @@ describe("4. 렌더 — 모달 열림 조건 · 요약 · 동의 · verbatim · 
         labels: {
           widget: "W",
           title: "T",
-          sub: "S",
           origin: "O",
           dest: "D",
           date: "DD",
@@ -524,6 +526,34 @@ describe("4. 렌더 — 모달 열림 조건 · 요약 · 동의 · verbatim · 
     expect(submit).toMatch(/disabled=""/);
     expect(submit).toMatch(/data-block="not-ready"/);
     expect(html).not.toContain('data-testid="turnstile"');
+  });
+
+  // 시안 5(2026-12-28 사용자 컨펌): 인터넷이 끊긴 것과 접수가 아직 준비되지 않은 것을 가른다.
+  test("연결 끊김(offline) → '연결이 끊겼습니다' + [다시 시도] + 전화 · '접수 준비 중' 아님 · 제출은 닫힘(ko·en)", () => {
+    for (const locale of ["ko", "en"] as const) {
+      const html = renderForm(null, "site-key", { offline: true, locale });
+      const box = html.slice(html.indexOf('data-testid="quick-quote-offline"'));
+      expect(html).toContain('data-testid="quick-quote-offline"');
+      expect(box).toContain(locale === "ko" ? "연결이 끊겼습니다" : "You are offline");
+      expect(box).toContain(locale === "ko" ? "입력하신 내용은 그대로 있습니다." : "Everything you entered is still here.");
+      expect(html).toMatch(/<button[^>]*type="button"[^>]*data-testid="quick-quote-retry"/);
+      expect(box).toContain('href="tel:+821063626188"');
+      expect(html).not.toContain('data-testid="quick-quote-not-ready"');
+      expect(html.match(/<button[^>]*data-testid="quick-quote-submit"[^>]*>/)?.[0]).toMatch(/disabled=""/);
+    }
+  });
+
+  test("다시 시도하는 동안(토큰 받는 중)에도 상자는 남고 버튼은 aria-disabled — 누른 버튼이 포커스를 잃지 않는다", () => {
+    const retry = renderForm(undefined, "site-key", { offline: true }).match(/<button[^>]*data-testid="quick-quote-retry"[^>]*>/)?.[0] ?? "";
+    expect(retry).toMatch(/aria-disabled="true"/);
+    expect(retry).not.toMatch(/\sdisabled=""/);
+  });
+
+  test("모달 배선 — 요청 실패만 offline 이고, 답(null 포함)이 오면 걷는다", () => {
+    const src = codeOf("components/quote/QuickQuoteModal.tsx");
+    expect(src).toMatch(/setFormToken\(token\);\s*setOffline\(false\);/);
+    expect(src).toMatch(/\.catch\(\(\) => \{[\s\S]*?setFormToken\(null\);\s*setOffline\(true\);/);
+    expect(src).toMatch(/onRetry=\{loadFormToken\}/);
   });
 
   test("사이트키 없음 → 역시 not-ready (fail-closed)", () => {
@@ -858,7 +888,7 @@ describe("8. 수정 라운드 — 토큰 재발급 · 배경 inert · 성공 뒤
     expect(src).toMatch(/return\s*\(\)\s*=>\s*\{[^}]*restore\(\)/);
   });
 
-  test("P2-8 카피 — 차량 카드 CTA 는 차종별 견적을 약속하지 않고, 위젯 부제는 '문자로 견적' 을 약속하지 않는다(ko·en)", () => {
+  test("P2-8 카피 — 차량 카드 CTA 는 차종별 견적을 약속하지 않는다(ko·en)", () => {
     const pick = (cat: Record<string, unknown>, dotted: string) =>
       dotted.split(".").reduce<unknown>((o, k) => (o as Record<string, unknown>)[k], cat) as string;
     const koCta = pick(ko, "home.fleet.cta");
@@ -868,17 +898,6 @@ describe("8. 수정 라운드 — 토큰 재발급 · 배경 inert · 성공 뒤
     // 위젯 버튼·모달 제출과 같은 말 — 누르면 같은 곳(#quote)으로 간다
     expect(koCta).toBe(pick(ko, "home.hero.widget.cta"));
     expect(enCta).toBe(pick(en, "home.hero.widget.cta"));
-
-    const koSub = pick(ko, "home.hero.widget.sub");
-    const enSub = pick(en, "home.hero.widget.sub");
-    expect(koSub).not.toMatch(/문자|SMS/);
-    expect(enSub).not.toMatch(/text message|SMS|\btext\b/i);
-    // 모달 요약 안내("전화로 확인해 드립니다")와 같은 흐름 — 확인하고 연락한다.
-    // P7-7(2026-10-09, 사용자 지시): 손님 화면에 "사장님" 을 쓰지 않는다 — 옛 단언(/사장님/ 이 있다)을 뒤집었다.
-    expect(koSub).not.toMatch(/사장님/);
-    expect(koSub).toMatch(/확인 후 연락/);
-    expect(enSub).not.toMatch(/owner/i);
-    expect(enSub).toMatch(/contact you/i);
   });
 
   test("P2-12 낡은 주석 — robots.ts 는 /quote/done 을, form-token.ts 는 /quote 서버 컴포넌트·6단계를 말하지 않는다", () => {

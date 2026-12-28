@@ -217,7 +217,7 @@ describe("2. 간편 견적 모달 — 체크하지 않으면 제출할 수 없�
 
   // OF-T2-3: 세 곳 모두 같은 판 고르기(refundPolicyAt)의 withdrawal 을 같은 컴포넌트로 렌더한다 — 판이 갈라지지도 않는다.
   test("위저드·이용안내·약관이 같은 컴포넌트로 같은 원장 문구(렌더 시각의 판)를 렌더한다 (세 곳이 갈라지지 않는다)", () => {
-    for (const f of ["components/quote/WithdrawalNotice.tsx", "app/[locale]/(legal)/guide/page.tsx", "app/[locale]/(legal)/terms/page.tsx"]) {
+    for (const f of ["components/quote/WithdrawalNotice.tsx", "app/[locale]/(site)/guide/page.tsx", "app/[locale]/(legal)/terms/page.tsx"]) {
       const src = stripComments(read(f), f);
       expect(src, f).toMatch(/notice=\{withdrawal\.notice\}/);
       expect(src, f).toMatch(/noticeEn=\{withdrawal\.noticeEn\}/);
@@ -353,7 +353,7 @@ describe("2-c. 청약철회·취소환불 문구 — 절대 표현 0 · 조건�
     expect(wizard).toMatch(/cancellation\.referenceTime/);
     expect(wizard.indexOf("cancellation.scope")).toBeLessThan(wizard.indexOf("<WithdrawalRestrictionText"));
 
-    const guide = stripComments(read("app/[locale]/(legal)/guide/page.tsx"), "guide/page.tsx");
+    const guide = stripComments(read("app/[locale]/(site)/guide/page.tsx"), "guide/page.tsx");
     expect(guide).toMatch(/cancellation\.scope/);
     expect(guide.indexOf("cancellation.referenceTime")).toBeLessThan(guide.indexOf("cancellation.scope"));
     expect(guide.indexOf("cancellation.scope")).toBeLessThan(guide.indexOf("<WithdrawalRestrictionText"));
