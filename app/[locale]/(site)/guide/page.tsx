@@ -1,11 +1,13 @@
 /**
  * /guide — 이용안내 (전자상거래법 §13② 거래조건 표시 + 기존 메뉴 계승).
+ * 시안 8(2026-12-28 사용자 컨펌): 법정 셸 (legal) 에서 공개 셸 (site) 로 옮겼다 — 다른 페이지와 같은 머리글·푸터·상담 버튼이 있고,
+ * 이용 절차 목록 바로 아래에 [견적 신청하기](GuideQuoteCta)를 둔다. 안내 글 자체는 그대로다.
  * 절 순서·제목은 원장 GUIDE_SECTIONS. 견적 산정 기준 절 위의 안내 상자에는 Top-5 고지 verbatim(VERBATIM.showcaseNotice) 하나를 렌더한다(CLAUDE.md §3).
  * 접수 안내 verbatim(VERBATIM.bookingNotice)은 사장님 요청 7 · 결정 3-2(2026-10-10 · T2-2)로 이 상자에서 뺐다 — 그 문장은 견적 모달 제출 위 ·
  * 완료 화면 · 예약 확인 카드(접수 상태)에만 둔다. 대금 지급 절(PAYMENT.line)은 그대로다(전자상거래법 §13② 계약 전 표시).
  * 취소·환불은 열 표(2행 — 사장님 답변 2026-09-21 A-1), basis 가 deposit 이면 표 위에 depositNote. 표·기준 시각 바로 아래에
  * 청약철회 제한 고지(원장 WITHDRAWAL.notice — 계약 전 고지의 두 번째 층, P1-7 브리프 1-B · 영문 화면은 번역본 noticeEn 도 — R2).
- * 대금 지급 절에는 입금 계좌(PAYMENT.accountLine)와 관계사 고지(RELATED_COMPANY.note)를 함께 싣는다(R2 — 법정 페이지에는 푸터가 없다).
+ * 대금 지급 절에는 입금 계좌(PAYMENT.accountLine)와 관계사 고지(RELATED_COMPANY.note)를 함께 싣는다(R2).
  * 연락처는 레코드 표 — 빈 필드는 숨긴다.
  * 연락처는 대표번호(OF3-C — ko 만, 영문 화면에서는 행을 뺀다) → 예약·상담 전화(P1-7) 순 — 번호 표기만 로케일을 따른다(en +82). 라벨·나머지 값은 원장 한국어 그대로다.
  * (휴대전화 줄은 P7-5 에서 지웠다.)
@@ -22,6 +24,7 @@
  */
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import { GuideQuoteCta } from "@/components/legal/GuideQuoteCta";
 import { LegalList, LegalParagraph, LegalSection } from "@/components/legal/LegalArticle";
 import { LegalPageHeader } from "@/components/legal/LegalPageHeader";
 import { LegalRecordList, LegalTable } from "@/components/legal/LegalTable";
@@ -79,7 +82,7 @@ function SectionBody({ section, locale, now }: { section: Section; locale: strin
     case "quoteBasis":
       return <LegalParagraph text={QUOTE_BASIS.line} />;
     case "payment":
-      // P1-7 R2: 법정 페이지에는 사이트 푸터가 없다 — 대금을 관계사 명의 계좌로 받는다는 사실을 여기 싣는다.
+      // P1-7 R2: 대금을 관계사 명의 계좌로 받는다는 사실을 여기 싣는다.
       return (
         <>
           <LegalParagraph text={PAYMENT.line} />
@@ -172,7 +175,7 @@ export default async function GuidePage({ params }: { params: Params }) {
   const now = new Date();
 
   return (
-    <>
+    <main className={styles.main} data-testid="guide-page">
       <LegalPageHeader title={ui.pages.guide} effectiveDateLabel={ui.labels.effectiveDate} />
       <OfficialKoreanNotice notice={ui.officialNotice} />
       <div data-testid="guide-sections" lang={koLang(locale)}>
@@ -185,10 +188,11 @@ export default async function GuidePage({ params }: { params: Params }) {
             ) : null}
             <LegalSection id={s.key} title={s.title}>
               <SectionBody section={s} locale={locale} now={now} />
+              {s.key === "flow" ? <GuideQuoteCta /> : null}
             </LegalSection>
           </div>
         ))}
       </div>
-    </>
+    </main>
   );
 }

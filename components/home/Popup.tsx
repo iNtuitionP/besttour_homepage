@@ -30,6 +30,8 @@ export interface PopupContent {
   title: string;
   body: string;
   imageSrc: string | null;
+  /** 사진의 원래 크기(서버가 파일에서 읽는다) — 사진이 오기 전에 그 비율만큼 자리를 비워 둔다. 모르면 null·생략 */
+  imageSize?: { width: number; height: number } | null;
   /** 사진만 보이는 팝업인가(서버가 isImageOnlyPopup 으로 정해 내려 준다) */
   imageOnly: boolean;
 }
@@ -53,6 +55,17 @@ function remember(key: string): void {
   } catch {
     // 저장소를 못 쓰면 그냥 닫힌다 — 다음 방문에 다시 뜨는 것이 유일한 부작용
   }
+}
+
+/**
+ * 팝업이 저절로 떴다가 닫히면 돌아갈 자리가 없다(열기 전 포커스 = 문서 자체). 그대로 두면 다음 Tab 이 팝업이 있던 자리(페이지 아래쪽)에서
+ * 시작해 머리글까지 열네 번을 더 눌러야 했다. 문서 맨 위에 잠깐 포커스를 두어 다음 Tab 이 "본문 바로가기" 부터 시작하게 한다.
+ */
+function startTabFromTop(): void {
+  const { body } = document;
+  body.tabIndex = -1;
+  body.focus({ preventScroll: true });
+  body.removeAttribute("tabindex");
 }
 
 function PopupWindow({
@@ -93,13 +106,14 @@ function PopupWindow({
 
       {popup.imageSrc ? (
         <div className={s.ph}>
-          {/* 사진은 원래 비율 그대로 — 크기를 모르는 파일이라 width/height 0 + CSS(width 100% · height auto · contain · 최대 높이) */}
+          {/* 사진은 원래 비율 그대로(CSS: width 100% · height auto · contain · 최대 높이). width/height 는 자리 예약용 — 브라우저가 이 비율로
+              사진이 오기 전부터 높이를 잡는다(시안 6). 크기를 못 읽은 파일만 0(예전과 같다). */}
           <Image
             className={s.phImg}
             src={popup.imageSrc}
             alt={imageOnly ? popup.title : ""}
-            width={0}
-            height={0}
+            width={popup.imageSize?.width ?? 0}
+            height={popup.imageSize?.height ?? 0}
             sizes={imageOnly ? "(min-width: 480px) 360px, 100vw" : "(min-width: 480px) 432px, 100vw"}
           />
         </div>
@@ -203,7 +217,9 @@ export function Popup({ popups, labels, lang }: { popups: readonly PopupContent[
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       unlock();
-      restoreFocusRef.current?.focus();
+      const before = restoreFocusRef.current;
+      if (before && before !== document.body && before.isConnected) before.focus();
+      else startTabFromTop();
     };
   }, [open, closeAll]);
 

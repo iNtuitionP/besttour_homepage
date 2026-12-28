@@ -46,7 +46,7 @@ const TEMP_MARKER = "[TEMP" + "]";
 const PAGE_FILES = {
   privacy: "app/[locale]/(legal)/privacy/page.tsx",
   terms: "app/[locale]/(legal)/terms/page.tsx",
-  guide: "app/[locale]/(legal)/guide/page.tsx",
+  guide: "app/[locale]/(site)/guide/page.tsx",
   layout: "app/[locale]/(legal)/layout.tsx",
 } as const;
 const COMPONENT_FILES = [

@@ -1,34 +1,48 @@
 /*
  * 접수 현황 피드 (목업 variant-08 §02 .tick / .chip / .bar) — 색·간격·라운드는 역할 토큰만(tests/layout.test.ts §4), 간격 px 0건.
- * 목업의 가로 무한 롤링(.ticker/.ticker__track 의 roll 애니메이션)은 옮기지 않았다: 실데이터는 최대 8건(0건이면 섹션 부재)이라
+ * 목업의 가로 무한 롤링(.ticker/.ticker__track 의 roll 애니메이션)은 옮기지 않았다: 실데이터는 최대 10건(0건이면 섹션 부재)이라
  * 트랙을 두 번 복제해도 빈 구간이 생기고, 서버 컴포넌트만으로는 reduced-motion·hover 정지를 실측하기 어렵다(P3-5 보고서 §판단).
- * 대신 같은 칩을 줄바꿈 목록으로 편다. 카운트 줄(.live__count "오늘 접수 N건")은 실증 불가 수치라 처음부터 없다(CLAUDE.md §3).
+ * 카운트 줄(.live__count "오늘 접수 N건")은 실증 불가 수치라 처음부터 없다(CLAUDE.md §3).
+ *
+ * 시안 1(2026-12-28 사용자 컨펌): 칸 너비를 글자 길이에 맡기던 줄바꿈 목록을 같은 너비의 칸으로 — PC 5칸, 그보다 좁으면 2칸.
+ * 칸 안이 좁으면(영문 상태 이름) 상태와 이름이 두 줄로 나뉜다 — 같은 줄의 칸은 높이가 같다.
  */
 .feed {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-inline-xs);
   margin: 0;
   padding: 0;
   list-style: none;
 }
+@media (min-width: 1024px) {
+  .feed {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
 .tick {
-  display: inline-flex;
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-inline-xs);
-  min-height: 42px;
-  max-width: 100%;
-  padding: 0 var(--space-inline-sm);
+  align-content: center;
+  gap: calc(var(--space-inline-xs) / 2) var(--space-inline-xs);
+  min-width: 0;
+  min-height: 48px;
+  padding: var(--space-stack-xs) var(--space-inline-xs);
   background: var(--bg-surface);
   border: 1px solid var(--border-decorative);
   border-radius: var(--radius-control);
   font-size: 13.5px;
-  color: var(--text-secondary);
+}
+@media (min-width: 640px) {
+  .tick {
+    padding: var(--space-stack-xs) var(--space-inline-sm);
+  }
 }
 .chip {
   display: inline-flex;
   align-items: center;
-  flex: 0 0 auto;
+  max-width: 100%;
   min-height: 22px;
   padding: 0 var(--space-inline-xs);
   border-radius: var(--radius-chip);
@@ -36,7 +50,19 @@
   color: var(--text-brand);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.01em;
+}
+/* 영문 상태 이름("Consultation completed")은 길어서 폰에서 칩 안이 두 줄로 접힌다 — 360~411px 은 칩 여백을 줄여 한 줄로, 그보다 좁으면 한 칸 배치로. */
+@media (max-width: 411px) {
+  .chip:lang(en) {
+    padding: 0 calc(var(--space-inline-xs) / 2);
+    letter-spacing: -0.02em;
+  }
+}
+@media (max-width: 359px) {
+  .feed:lang(en) {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .chip[data-status="confirmed"] {
   background: var(--bg-inverse);

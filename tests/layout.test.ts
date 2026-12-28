@@ -515,7 +515,13 @@ describe("5. semantic.css — 역할 토큰 계약", () => {
 // 6. 서버 컴포넌트 경계 — 'use client' 는 토글/경로 인지 컴포넌트만
 // =============================================================================
 // P2-6b: LocaleSwitch — 같은 경로의 다른 로케일로 가려면 현재 경로(usePathname)가 필요하다. 원장 import 0 은 아래 단언이 함께 본다.
-const CLIENT_ALLOWED = ["components/layout/Nav.tsx", "components/layout/MobileMenu.tsx", "components/layout/LocaleSwitch.tsx"];
+// 시안 3(2026-12-28): ContactFrame — 견적 칸이 화면에 보이는지(IntersectionObserver)를 안다. 문구·링크는 서버 FloatingContact 가 넣는다.
+const CLIENT_ALLOWED = [
+  "components/layout/Nav.tsx",
+  "components/layout/MobileMenu.tsx",
+  "components/layout/LocaleSwitch.tsx",
+  "components/layout/ContactFrame.tsx",
+];
 
 describe("6. 'use client' 경계", () => {
   test("Header.tsx · Footer.tsx · FloatingContact.tsx 최상위에 'use client' 가 없다", () => {
@@ -590,10 +596,17 @@ describe("8. FloatingContact — 죽은 버튼 금지 · 네이버 라벨 금지
     expect(src).toMatch(/href/);
   });
 
-  test("버튼 위에 읽어야 하는 텍스트 라벨이 없다 — 아이콘 + aria-label 만 (네이버 2.25:1)", () => {
-    // 버튼 내부에 텍스트 컨테이너(<span>·<b>·<small>)를 두지 않는다
-    expect(/<(span|b|small|p)[\s>]/.test(src), "버튼 안에 텍스트 요소가 있다").toBe(false);
-    expect((src.match(/aria-label=/g) ?? []).length).toBeGreaterThanOrEqual(2);
+  // 시안 3(2026-12-28 사용자 컨펌): 휴대폰·태블릿에서는 아이콘 옆에 글자가 붙는다. 예전의 "글자를 올리지 않는다" 가 지키던 것 —
+  // 채널 색(네이버 2.25:1) 위에 글자가 놓이지 않는다 — 은 그대로 잠근다: 채널 색은 아이콘 동그라미에만, 글자는 흰 막대 위 진한 색.
+  test("채널 색 위에 글자를 올리지 않는다 — 색은 아이콘 동그라미에만, 글자는 흰 바탕의 진한 색 (네이버 2.25:1)", () => {
+    const css = read(`${LAYOUT_DIR}/FloatingContact.module.css`);
+    expect(src).toMatch(/<span className=\{`\$\{styles\.ico\} \$\{channel\.className\}`\}>\{channel\.icon\}<\/span>/);
+    expect(src).toMatch(/<span className=\{styles\.text\}>\{channel\.text\}<\/span>/);
+    expect(src).toMatch(/aria-label=\{channel\.label\}/);
+    const colored = [...css.matchAll(/([^{}]*)\{[^{}]*background:\s*var\(--(?:channel|action-primary)[^)]*\)[^{}]*\}/g)].map((m) => m[1].trim().split("\n").pop()!.trim());
+    expect(colored.sort()).toEqual([".icoKakao", ".icoNaver", ".icoTel"]);
+    expect(css).toMatch(/\.floats\s*\{[^}]*background:\s*var\(--bg-surface\)/);
+    expect(css).toMatch(/\.fbtn\s*\{[^}]*color:\s*var\(--text-primary\)/);
   });
 
   test("position: fixed + safe-area 하단 여백", () => {

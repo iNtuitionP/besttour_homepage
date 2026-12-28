@@ -52,7 +52,6 @@ export default async function ReservationCheckPage({ params, searchParams }: { p
           <header className={s.pageHead}>
             <p className={s.eyebrow}>{t("eyebrow")}</p>
             <h1 className={s.title}>{t("title")}</h1>
-            <p className={s.sub}>{t("sub")}</p>
           </header>
 
           {/* T2-5: 조회에도 Turnstile — 사이트 키(빌드 시 인라인되는 공개 키)와 조회 전용 action('check' — 접수 'reserve' 와 다르다). */}

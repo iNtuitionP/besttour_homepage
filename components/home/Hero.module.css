@@ -129,7 +129,7 @@
   max-width: 44ch;
   font-size: clamp(14px, 1.5vw, 16.5px);
   line-height: 1.7;
-  color: var(--text-secondary-on-inverse);
+  color: var(--text-on-inverse);
 }
 .body b {
   color: var(--text-on-inverse);
@@ -349,11 +349,6 @@
   font-weight: 800;
   letter-spacing: -0.03em;
 }
-.quoteSub {
-  margin: var(--space-stack-xs) 0 0;
-  font-size: 12.5px;
-  color: var(--text-secondary);
-}
 
 .quoteForm {
   display: grid;
@@ -390,7 +385,7 @@
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.02em;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .ctrl {
   position: relative;
@@ -420,7 +415,8 @@
   background: transparent;
   color: var(--text-primary);
   font: inherit;
-  font-size: 14.5px;
+  /* 16px 미만이면 아이폰이 칸을 누를 때 화면을 저절로 확대한다(시안 4) — 날짜 칸(DatePicker .trigger)도 같은 크기 */
+  font-size: 16px;
   font-weight: 700;
   outline: none;
 }

@@ -136,18 +136,32 @@ function ModalShell({ onClose, onEdit, onWidgetErrors, onSubmitted, ...common }:
   // 폼 토큰 받기 — 열 때 한 번, 그리고 서버가 bot(타임트랩: 만료·위조·너무 빠름)을 돌려줄 때마다 새로(P3-8 리뷰 P2-1).
   // 모달을 한 시간 넘게 열어 두면 첫 토큰이 만료된다 — 그대로 두면 이후 제출이 전부 bot 인 막다른 길이다.
   // 받는 동안은 undefined(제출 닫힘 · Turnstile 도 다시 그린다). 요청이 겹치면 **마지막 요청의 답만** 쓴다(seq). 실패(네트워크)는 null(fail-closed).
+  // 시안 5(2026-12-28): 요청이 아예 실패하면(인터넷 끊김) offline — "접수 준비 중" 이 아니라 "연결이 끊겼습니다" 와 [다시 시도] 를 보인다.
+  // 다시 받는 동안에도 offline 을 유지해 상자가 깜박이지 않게 하고, 답이 오면 걷는다.
   const tokenSeq = useRef(0);
+  const [offline, setOffline] = useState(false);
   const loadFormToken = useCallback(() => {
     const seq = ++tokenSeq.current;
     setFormToken(undefined);
     requestQuoteFormToken()
       .then((token) => {
-        if (tokenSeq.current === seq) setFormToken(token);
+        if (tokenSeq.current !== seq) return;
+        setFormToken(token);
+        setOffline(false);
       })
       .catch(() => {
-        if (tokenSeq.current === seq) setFormToken(null);
+        if (tokenSeq.current !== seq) return;
+        setFormToken(null);
+        setOffline(true);
       });
   }, []);
+  // [다시 시도] 로 이어졌을 때 — 누른 버튼이 사라져 포커스가 대화상자 밖으로 떨어지므로 대화상자로 되돌린다.
+  const wasOffline = useRef(false);
+  useEffect(() => {
+    const root = dialogRef.current;
+    if (wasOffline.current && !offline && root && !root.contains(document.activeElement)) root.focus();
+    wasOffline.current = offline;
+  }, [offline]);
   useEffect(() => {
     const seqRef = tokenSeq; // DOM 을 가리키는 ref 가 아니다 — 카운터 객체를 그대로 쓴다
     loadFormToken();
@@ -233,6 +247,8 @@ function ModalShell({ onClose, onEdit, onWidgetErrors, onSubmitted, ...common }:
             <QuickQuoteForm
               {...common}
               formToken={formToken}
+              offline={offline}
+              onRetry={loadFormToken}
               onEdit={onEdit}
               onWidgetErrors={onWidgetErrors}
               onStaleToken={loadFormToken}
@@ -255,6 +271,10 @@ function ModalShell({ onClose, onEdit, onWidgetErrors, onSubmitted, ...common }:
 export interface QuickQuoteFormProps extends CommonProps {
   /** undefined = 받는 중 · null = 시크릿 없음(fail-closed) · 문자열 = 서명된 토큰. */
   formToken: string | null | undefined;
+  /** 폼 토큰 요청이 실패했다(인터넷 끊김) — "접수 준비 중" 대신 "연결이 끊겼습니다" 와 [다시 시도] 를 보인다(시안 5). */
+  offline?: boolean;
+  /** [다시 시도] — 폼 토큰을 새로 받는다. */
+  onRetry?: () => void;
   onEdit: () => void;
   onWidgetErrors: (errors: FieldError[]) => void;
   /** 서버가 bot(타임트랩)을 돌려줬다 — 모달이 폼 토큰을 새로 받는다(P2-1). */
@@ -272,6 +292,8 @@ export function QuickQuoteForm({
   turnstileSiteKey,
   turnstileAction,
   formToken,
+  offline = false,
+  onRetry,
   onEdit,
   onWidgetErrors,
   onStaleToken,
@@ -415,7 +437,6 @@ export function QuickQuoteForm({
           </div>
         </dl>
         <div className={m.summaryFoot}>
-          <p className={m.summaryHint}>{t("summaryHint")}</p>
           <button type="button" className={m.edit} onClick={onEdit} data-testid="quick-quote-edit">
             {t("edit")}
           </button>
@@ -473,9 +494,6 @@ export function QuickQuoteForm({
           <label className={s.flabel} htmlFor={id("phone")}>
             {t("phoneLabel")}
           </label>
-          <p className={s.fhint} id={id("hint-phone")}>
-            {t("phoneHint")}
-          </p>
           <input
             id={id("phone")}
             className={s.control}
@@ -483,10 +501,11 @@ export function QuickQuoteForm({
             inputMode="tel"
             autoComplete="tel"
             maxLength={16}
+            placeholder={t("phonePlaceholder")}
             value={phone}
             onChange={(e) => setPhone(formatPhoneInput(e.target.value))}
             aria-invalid={phoneErr ? true : undefined}
-            aria-describedby={phoneErr ? `${id("hint-phone")} ${id("err-phone")}` : id("hint-phone")}
+            aria-describedby={phoneErr ? id("err-phone") : undefined}
             data-testid="quick-quote-phone"
           />
           <ErrorText id={id("err-phone")} message={phoneErr} />
@@ -517,7 +536,27 @@ export function QuickQuoteForm({
         </p>
 
         <div data-testid="quick-quote-security" aria-label={t("security")}>
-          {notReady ? (
+          {offline ? (
+            <div className={s.notReady} role="alert" data-testid="quick-quote-offline">
+              <strong>{t("offlineTitle")}</strong>
+              <p>{t("offlineBody")}</p>
+              {/* 다시 받는 동안에는 disabled 대신 aria-disabled — 누른 버튼이 포커스를 잃지 않는다 */}
+              <button
+                type="button"
+                className={`${s.btn} ${s.btnSubmit} ${m.retry}`}
+                aria-disabled={loading ? true : undefined}
+                onClick={loading ? undefined : onRetry}
+                data-testid="quick-quote-retry"
+              >
+                {loading ? t("retrying") : t("retry")}
+              </button>
+              <p>
+                <a href={legal.tel.href}>
+                  {t("call")} {legal.tel.display}
+                </a>
+              </p>
+            </div>
+          ) : notReady ? (
             <div className={s.notReady} role="status" data-testid="quick-quote-not-ready">
               <strong>{t("notReadyTitle")}</strong>
               <p>{t("notReadyBody", { tel: legal.tel.display })}</p>

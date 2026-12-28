@@ -42,7 +42,7 @@
 .meta {
   margin: var(--space-stack-xs) 0 0;
   font-size: 13px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* ── 절 / 조 ────────────────────────────────────────────────────────────── */
@@ -81,6 +81,10 @@
 .list li + li {
   margin-top: 4px;
 }
+/* /guide 이용 절차 아래의 [견적 신청하기] (시안 8) */
+.guideCta {
+  margin: var(--space-stack-md) 0 0;
+}
 
 /* ── 고지 (verbatim) ───────────────────────────────────────────────────── */
 .notice {
@@ -91,7 +95,7 @@
   border-radius: var(--radius-control);
   font-size: 13.5px;
   line-height: 1.7;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .notice p {
   margin: 0;
@@ -164,7 +168,7 @@
   min-width: 96px;
   background: var(--bg-subtle);
   font-weight: 700;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .recordCaption {
   margin: 0 0 4px;
@@ -177,7 +181,7 @@
 .tableNote {
   margin: var(--space-stack-xs) 0 0;
   font-size: 13.5px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .tableNote + .tableWrap {
   margin-top: var(--space-stack-xs);

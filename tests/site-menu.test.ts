@@ -8,7 +8,7 @@
  * 무엇을 잠그는가 (ko · en 둘 다)
  *   1. 머리글(PC) · 휴대폰 메뉴 패널 = 6개, 이 순서: 회사소개 · 차량소개·보험내용 · 견적요청 · 예약확인 · 공지사항 · 갤러리.
  *      찾아오시는 길(/about#location) · 차량운임료(/fares) · 이용안내(/guide) 는 위 메뉴에 없다.
- *   2. 푸터 — 회사 열 = 회사소개 하나 · 고객센터 열 = 공지사항 · 이용안내 · 갤러리. 법정 링크(처리방침·약관·이용안내)는 그대로.
+ *   2. 푸터 — 메뉴 열 = 회사소개 · 차량소개·보험내용 · 견적요청 · 예약확인(시안 7 · 2026-12-28 — 그 전에는 회사소개 하나) · 고객센터 열 = 공지사항 · 이용안내 · 갤러리. 법정 링크(처리방침·약관·이용안내)는 그대로.
  *      이용안내는 위 메뉴에서만 빠진다 — 전자상거래법상 거래조건(취소·환불·계약금) 고지가 사이트에서 닿아야 한다.
  *   3. /fares 라우트 파일이 없다(ko·en 공용 [locale] 라우트째).
  *
@@ -97,8 +97,9 @@ const HEADER_EXPECTED = {
 } as const;
 
 const FOOTER_EXPECTED = {
-  ko: { company: [["/about", "회사소개"]], support: [["/notices", "공지사항"], ["/guide", "이용안내"], ["/gallery", "갤러리"]] },
-  en: { company: [["/about", "About Us"]], support: [["/notices", "Notices"], ["/guide", "Booking Guide"], ["/gallery", "Gallery"]] },
+  // 시안 7(2026-12-28 사용자 컨펌): 메뉴 열에 차량소개·보험내용 · 견적요청 · 예약확인을 더했다. 영문은 예약확인을 뺀다(해외 문의는 메일로 받는다).
+  ko: { company: [["/about", "회사소개"], ["/fleet", "차량소개 · 보험내용"], ["/#quote", "견적요청"], ["/reservation/check", "예약확인"]], support: [["/notices", "공지사항"], ["/guide", "이용안내"], ["/gallery", "갤러리"]] },
+  en: { company: [["/about", "About Us"], ["/fleet", "Vehicles · Insurance"], ["/#quote", "Request a Quote"]], support: [["/notices", "Notices"], ["/guide", "Booking Guide"], ["/gallery", "Gallery"]] },
 } as const;
 
 /** 위 메뉴에서 빠진 것 — 어느 메뉴에도(위·아래) 링크로 남지 않는 것은 앞의 둘이다. */
@@ -160,10 +161,10 @@ describe.each(["ko", "en"] as const)("1. 머리글 렌더 (%s) — 위 메뉴 6�
   });
 });
 
-describe.each(["ko", "en"] as const)("2. 푸터 렌더 (%s) — 회사 열 1개 · 고객센터 열 3개", (locale) => {
+describe.each(["ko", "en"] as const)("2. 푸터 렌더 (%s) — 메뉴 열 · 고객센터 열 3개", (locale) => {
   const layout = LAYOUT[locale];
 
-  test("회사 열(메뉴) = 회사소개 하나", async () => {
+  test("메뉴 열 = 고객센터 열에 없는 메뉴 전부 (ko 4개 · en 3개 — 예약확인 없음)", async () => {
     state.locale = locale;
     const html = withIntl(locale, await Footer());
     expect(navLinks(html, layout.menuHeading).map((l) => [l.href, l.text])).toEqual(FOOTER_EXPECTED[locale].company.map(([h, t]) => [h, t]));

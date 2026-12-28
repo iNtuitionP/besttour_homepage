@@ -202,11 +202,9 @@ describe("3. 법정 문구는 원장 참조로만", () => {
 
   // P2-6: 대표자 표기는 ledgerUi(locale).representative — ko 는 COMPANY.representative, en 은 원장의 COMPANY.representativeEn.
   // 값 동일(지어낸 영문 0)은 tests/i18n-en.test.ts §4 가 잠근다.
-  test("TrustBar 는 연도를 COMPANY.establishedYear 에서 계산하고, 신고번호·대표자도 원장 필드다", () => {
-    const src = read(`${HOME_DIR}/TrustBar.tsx`);
-    expect(src).toMatch(/COMPANY\.establishedYear/);
-    expect(src).toMatch(/COMPANY\.mailOrderNo/);
-    expect(src).toMatch(/\bui\.representative\b/);
+  // 2026-12-28 사용자 메모로 칸마다 있던 작은 설명 줄(신고번호 · 상호 · 대표자)을 지웠다 — 그 정보는 푸터 사업자 정보에 있다.
+  test("TrustBar 는 연도를 COMPANY.establishedYear 에서 가져온다", () => {
+    expect(read(`${HOME_DIR}/TrustBar.tsx`)).toMatch(/COMPANY\.establishedYear/);
   });
 
   test("CompanyIntro 의 대표 서명은 원장 대표자(ledgerUi().representative)", () => {

@@ -81,7 +81,7 @@
   margin: 0;
   font-size: 15px;
   line-height: 1.4;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .bookingLabel {
   font-weight: 600;
@@ -152,7 +152,7 @@
 }
 
 .menuDisabled {
-  color: var(--text-secondary);
+  color: var(--text-primary);
   cursor: default;
 }
 
@@ -163,7 +163,7 @@
   border-top: 1px solid var(--border-decorative);
   font-size: 12.5px;
   line-height: 1.9;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* align-items center (T2-1, 2026-10-10): 링크(.factLink)는 .fact(inline-flex)의 flex 항목이라 위아래 안쪽 여백(누르는 상자 48px 이상)이
@@ -187,7 +187,7 @@
 }
 
 .factLabel {
-  color: var(--text-muted);
+  color: var(--text-primary);
 }
 
 .factStrong {
@@ -257,5 +257,5 @@
   margin: var(--space-stack-sm) 0 0;
   font-size: 12px;
   line-height: 1.8;
-  color: var(--text-muted);
+  color: var(--text-primary);
 }

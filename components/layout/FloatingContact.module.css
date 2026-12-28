@@ -1,72 +1,156 @@
 /*
- * 플로팅 문의 버튼 — CSS Modules.
+ * 상담 버튼 — CSS Modules (시안 3 · 2026-12-28 사용자 컨펌).
  * 색·간격·라운드·고도는 styles/semantic.css 의 역할 토큰만 (tests/layout.test.ts §4).
  *
- * 원형 버튼의 border-radius 는 50% — px 가 아니라 비율이라 라운드 토큰(≤8px) 규칙과 무관하다.
- * 버튼 안에는 아이콘만 둔다. 읽어야 하는 텍스트를 올리지 않는 이유는 FloatingContact.tsx 주석 참조.
+ * 1024px 미만 = 화면 맨 아래 막대(흰 바탕 · 채널마다 같은 너비 · 아이콘 + 진한 글자).
+ * 1024px 이상 = 동그란 버튼(글자 없음). 1365px 까지는 견적 칸이 보이는 동안 숨긴다.
+ * 동그라미의 border-radius 는 50% — px 가 아니라 비율이라 라운드 토큰(≤8px) 규칙과 무관하다.
  */
 
 .floats {
   position: fixed;
   z-index: 70;
-  right: var(--space-page-x);
-  bottom: calc(var(--space-page-x) + env(safe-area-inset-bottom));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: var(--space-stack-xs);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  padding-bottom: env(safe-area-inset-bottom);
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-decorative);
+}
+
+/* 막대가 페이지 마지막 글(푸터)을 덮지 않게 막대 높이만큼 비운다 — 푸터와 같은 바탕색 */
+.spacer {
+  height: calc(58px + env(safe-area-inset-bottom));
+  background: var(--bg-surface);
+}
+
+/* 키보드로 옮긴 포커스가 막대 뒤에 숨지 않게(WCAG 2.2 SC 2.4.11) — 막대가 있는 화면에만 */
+@media (max-width: 1023px) {
+  :global(html):has(.floats) {
+    scroll-padding-bottom: calc(58px + var(--space-stack-xs) + env(safe-area-inset-bottom));
+  }
 }
 
 .fbtn {
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  box-shadow: var(--elevation-overlay);
-  transition: transform var(--motion-base);
-}
-.fbtn:hover {
-  transform: translateY(-2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-inline-xs);
+  min-width: 0;
+  min-height: 58px;
+  color: var(--text-primary);
+  text-decoration: none;
 }
 .fbtn:focus-visible {
   outline: 3px solid var(--focus-ring);
-  outline-offset: 3px;
+  outline-offset: -3px;
 }
-@media (min-width: 768px) {
+
+.ico {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+.icoTel {
+  background: var(--action-primary-bg);
+  color: var(--action-primary-fg);
+}
+.icoKakao {
+  background: var(--channel-kakao-bg);
+  color: var(--channel-kakao-fg);
+}
+/* 네이버 공식 녹색 — 흰 아이콘은 로고 취급(WCAG 1.4.3 예외). 글자는 올리지 않는다. */
+.icoNaver {
+  background: var(--channel-naver-bg);
+  color: var(--channel-naver-fg);
+}
+
+.icon {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+}
+
+.text {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* 아주 좁은 폰(359px 이하) — 같은 너비로 나누면 긴 이름(KakaoTalk · Naver Talk)이 옆 아이콘과 화면 끝에 붙는다. 글자 길이만큼 나눈다. */
+@media (max-width: 359px) {
+  .floats {
+    grid-auto-columns: auto;
+  }
   .fbtn {
+    gap: calc(var(--space-inline-xs) / 2);
+  }
+}
+
+/* ── PC — 오른쪽 아래 동그란 버튼 ──────────────────────────────────────── */
+@media (min-width: 1024px) {
+  .spacer {
+    display: none;
+  }
+  .floats {
+    left: auto;
+    right: var(--space-page-x);
+    bottom: calc(var(--space-page-x) + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-stack-xs);
+    padding-bottom: 0;
+    background: none;
+    border-top: 0;
+    transition: opacity var(--motion-base);
+  }
+  .fbtn {
+    min-height: 0;
+    border-radius: 50%;
+    box-shadow: var(--elevation-overlay);
+    transition: transform var(--motion-base);
+  }
+  .fbtn:hover {
+    transform: translateY(-2px);
+  }
+  .fbtn:focus-visible {
+    outline-offset: 3px;
+  }
+  .ico {
     width: 56px;
     height: 56px;
+  }
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+  .text {
+    display: none;
+  }
+}
+
+/* 작은 PC — 견적 칸이 보이는 동안 숨긴다(신청 버튼을 덮지 않게). visibility 라 키보드 순서에서도 빠진다 */
+@media (min-width: 1024px) and (max-width: 1365px) {
+  .floats[data-over-quote="true"] {
+    visibility: hidden;
+    opacity: 0;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .floats,
   .fbtn {
     transition: none;
   }
   .fbtn:hover {
     transform: none;
   }
-}
-
-.fbtnTel {
-  background: var(--action-primary-bg);
-  color: var(--action-primary-fg);
-}
-
-.fbtnKakao {
-  background: var(--channel-kakao-bg);
-  color: var(--channel-kakao-fg);
-}
-
-/* 네이버 공식 녹색 — 흰 아이콘은 로고 취급(WCAG 1.4.3 예외). 글자는 올리지 않는다. */
-.fbtnNaver {
-  background: var(--channel-naver-bg);
-  color: var(--channel-naver-fg);
-}
-
-.icon {
-  width: 26px;
-  height: 26px;
-  fill: currentColor;
 }

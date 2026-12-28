@@ -31,10 +31,13 @@ vi.mock("next-intl/server", async () => {
   };
 });
 
+// 이용 절차 아래 견적 버튼(시안 8)은 async 서버 컴포넌트라 renderToStaticMarkup 이 못 그린다 — 취소·환불 절과 무관하다(tests/uiux-confirm.test.ts 가 본다).
+vi.mock("@/components/legal/GuideQuoteCta", () => ({ GuideQuoteCta: () => null }));
+
 import { NextIntlClientProvider } from "next-intl";
 import enMessages from "../messages/en.json";
 import koMessages from "../messages/ko.json";
-import GuidePage from "@/app/[locale]/(legal)/guide/page";
+import GuidePage from "@/app/[locale]/(site)/guide/page";
 import TermsPage from "@/app/[locale]/(legal)/terms/page";
 import { WithdrawalNotice } from "@/components/quote/WithdrawalNotice";
 import { refundPolicyLine } from "@/components/admin/refund-policy-line";
@@ -584,7 +587,7 @@ describe("6. 정적 — 고르는 곳은 한 곳 · 운영 env 경로 0", () => 
   test("화면·문자는 옛 상수를 직접 렌더하지 않는다 — refundPolicyAt 을 거친다(한 곳만 빠뜨려도 시행일에 어긋난다)", () => {
     const renderers = [
       "components/quote/WithdrawalNotice.tsx",
-      "app/[locale]/(legal)/guide/page.tsx",
+      "app/[locale]/(site)/guide/page.tsx",
       "app/[locale]/(legal)/terms/page.tsx",
       "lib/notify/templates.ts",
     ];
@@ -600,7 +603,7 @@ describe("6. 정적 — 고르는 곳은 한 곳 · 운영 env 경로 0", () => 
     const files = [
       "components/home/Hero.tsx",
       "components/quote/WithdrawalNotice.tsx",
-      "app/[locale]/(legal)/guide/page.tsx",
+      "app/[locale]/(site)/guide/page.tsx",
       "app/[locale]/(legal)/terms/page.tsx",
       "lib/notify/templates.ts",
       "lib/notify/vars.ts",
@@ -613,7 +616,7 @@ describe("6. 정적 — 고르는 곳은 한 곳 · 운영 env 경로 0", () => 
   });
 
   test("법정 페이지는 ISR 로 다시 렌더한다(시행일에 저절로 바뀐다) — 홈과 같은 주기", () => {
-    for (const f of ["app/[locale]/(legal)/guide/page.tsx", "app/[locale]/(legal)/terms/page.tsx"]) {
+    for (const f of ["app/[locale]/(site)/guide/page.tsx", "app/[locale]/(legal)/terms/page.tsx"]) {
       expect(codeOf(f), f).toMatch(/export const revalidate = 600;/);
     }
     expect(codeOf("app/[locale]/(site)/page.tsx")).toMatch(/export const revalidate = 600;/);

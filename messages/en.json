@@ -35,6 +35,7 @@
     },
     "kakaoChannel": "Chat with us on the KakaoTalk channel",
     "naverChannel": "Chat with us on Naver TalkTalk",
+    "contactBar": { "tel": "Call", "kakao": "KakaoTalk", "naver": "Naver Talk" },
     "menu": {
       "about": "About Us",
       "fleet": "Vehicles · Insurance",
@@ -101,7 +102,6 @@
       "widget": {
         "label": "Quote request widget",
         "title": "Request a quote",
-        "sub": "Leave your dates and group size, and we will review them and contact you",
         "intlNotice": "For international inquiries, please email us at <mail>{email}</mail>.",
         "origin": "From",
         "dest": "To",
@@ -150,7 +150,6 @@
       "listLabel": "Sample quotes for popular routes",
       "cta": "Request a quote for your schedule",
       "empty": "There are no popular routes to show right now. We will give you a quote through a consultation.",
-      "moreHint": "Hover over or tap a line on the map to see the other {count} routes.",
       "showAll": "Show all routes ({count})",
       "showLess": "Show fewer routes"
     },
@@ -158,16 +157,12 @@
       "label": "Company credentials",
       "registered": "Registered charter bus booking agency",
       "airport": "Airport Pickup & Drop-off (Transfer Specialists)",
-      "airportSub": "Early-morning & late-night dispatch · Room for luggage",
       "since": "Since {year}",
-      "intake": "24-hour online requests",
-      "intakeSub": "We reply after reviewing your request"
+      "intake": "24-hour online requests"
     },
     "how": {
       "eyebrow": "How it works",
-      "title": "From request to payment in just <ac>four steps</ac>",
-      "descLead": "We take care of the complicated parts.",
-      "descBody": "All you need to do is tell us where you are going, when, and how many people."
+      "title": "From request to payment in just <ac>four steps</ac>"
     },
     "fleet": {
       "eyebrow": "Vehicles",
@@ -200,7 +195,6 @@
     "gallery": {
       "eyebrow": "Gallery",
       "title": "Places the purple bus <ac>has been</ac>",
-      "desc": "We go anywhere nationwide. See more trip photos on the gallery board.",
       "more": "View the full gallery"
     },
     "notice": {
@@ -249,13 +243,16 @@
       "dateSameDayRange": "{date} {from} – {to} (same day)",
       "dateRange": "{from} – {to}",
       "paxValue": "{n, plural, one {# person} other {# people}}",
-      "summaryHint": "We will confirm the vehicle type, departure time and other details with you by phone.",
       "edit": "Edit",
       "widgetFix": "Please tap Edit and check your route, dates and number of passengers.",
       "nameLabel": "Name",
       "phoneLabel": "Mobile number",
-      "phoneHint": "Enter a Korean mobile number as 010-0000-0000. For an international number, start with + and your country code.",
+      "phonePlaceholder": "010-0000-0000 or + country code",
       "security": "Security check",
+      "offlineTitle": "You are offline",
+      "offlineBody": "Please check your internet connection and try again. Everything you entered is still here.",
+      "retry": "Try again",
+      "retrying": "Checking the connection…",
       "notReadyTitle": "Online requests are being set up",
       "notReadyBody": "We can't take online requests right now. Please call {tel} and we will help you right away.",
       "call": "Call",
@@ -300,13 +297,11 @@
     },
     "eyebrow": "Check Booking",
     "title": "Check your booking request",
-    "sub": "Enter the mobile number and name you used for your quote request. You can see the status and trip schedule of your upcoming bookings.",
     "form": {
       "required": "Required",
       "phoneLabel": "Mobile number",
-      "phoneHint": "The number you entered with your request. For a non-Korean number, start with + and the country code.",
+      "phonePlaceholder": "010-0000-0000 or + country code",
       "nameLabel": "Name on the booking",
-      "nameHint": "The name you entered with your request. Spacing does not matter.",
       "security": "Security check",
       "notReadyTitle": "Online lookup is not available yet",
       "notReadyBody": "You cannot look up bookings online right now. Please call {tel} and we will help you right away.",
@@ -377,7 +372,6 @@
       },
       "location": {
         "title": "How to Find Us",
-        "desc": "This is our head office address. You can get directions from a map service.",
         "kakao": "View on Kakao Map",
         "naver": "View on Naver Map"
       }

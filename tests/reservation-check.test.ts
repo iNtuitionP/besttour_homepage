@@ -1275,8 +1275,8 @@ describe("7. 카탈로그 — 휴대폰 번호 + 예약자 이름, 접수번호 
       for (const key of [...Object.values(CHECK_ERROR_KEYS), ...Object.values(CHECK_FIELD_ERROR_KEYS)]) expect(typeof at(root, key), key).toBe("string");
       for (const s of RESERVATION_STATUSES) expect(typeof at(root, `reservationCheck.status.${s}`), s).toBe("string");
       expect(at(root, "reservationCheck.meta.title")).toContain("{brand}");
-      for (const k of ["title", "sub", "eyebrow"]) expect(typeof at(root, `reservationCheck.${k}`), k).toBe("string");
-      for (const k of ["required", "nameLabel", "nameHint", "phoneLabel", "phoneHint", "submit", "submitting", "errorSummary", "nameError", "phoneError", "help", "security", "notReadyTitle", "notReadyBody"]) {
+      for (const k of ["title", "eyebrow"]) expect(typeof at(root, `reservationCheck.${k}`), k).toBe("string");
+      for (const k of ["required", "nameLabel", "phoneLabel", "phonePlaceholder", "submit", "submitting", "errorSummary", "nameError", "phoneError", "help", "security", "notReadyTitle", "notReadyBody"]) {
         expect(typeof at(root, `reservationCheck.form.${k}`), k).toBe("string");
       }
       for (const k of ["title", "count", "status", "name", "phone", "vehicle", "route", "tripType", "departAt", "returnAt", "busCount", "passengers", "createdAt", "again", "call", "help"]) {

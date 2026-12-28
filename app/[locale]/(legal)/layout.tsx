@@ -1,5 +1,5 @@
 /**
- * 법정 문서 셸 — /privacy /terms /guide (P1-6).
+ * 법정 문서 셸 — /privacy /terms (P1-6). /guide 는 시안 8(2026-12-28)로 공개 셸 (site) 로 옮겼다 — 여기서는 링크만 한다.
  * 공개 (site) 셸(헤더·푸터)을 상속하지 않는다(P0-0). 본문 폭 + 하단에 원장 LEGAL_LINKS 3개와 홈 링크만 둔다.
  * 제목 영역은 페이지가 <LegalPageHeader/> 로 직접 놓는다(레이아웃은 페이지 제목을 모른다).
  * 링크 라벨은 ledgerUi(locale) — ko 는 원장 LEGAL_PAGES.*.title · LEGAL_LABELS.home 그대로, en 은 en.json legal(P2-6).

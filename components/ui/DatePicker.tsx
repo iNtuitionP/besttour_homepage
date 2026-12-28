@@ -164,7 +164,9 @@ export function DatePicker({ id, value, onChange, min, today, placeholder, field
   /** 다음 렌더 뒤에 포커스 날짜 칸으로 포커스를 옮길지 — 열 때와 키보드 이동에서만(이전·다음 달 버튼을 누를 때는 버튼에 둔다). */
   const moveFocus = useRef(false);
 
-  const shown = isYmd(value) ? (formatPublicDate(value, dateLabels, { style: "schedule" }) ?? value) : "";
+  // 칸에는 연도 없이("1월 9일 (토)") — 다음 해 날짜를 고르면 연도가 붙어 좁은 칸에서 두 줄로 갈라졌다(시안 4). 기준 연도를 고른 날의 해로 준다.
+  // 연도는 달력 머리("2027년 1월")와 모달 요약에 그대로 보인다.
+  const shown = isYmd(value) ? (formatPublicDate(value, dateLabels, { style: "schedule", now: new Date(`${value}T12:00:00+09:00`) }) ?? value) : "";
 
   const close = (restoreFocus: boolean) => {
     setOpen(false);

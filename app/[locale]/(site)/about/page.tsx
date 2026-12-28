@@ -158,7 +158,6 @@ export default async function AboutPage({ params }: { params: Params }) {
             id="location-h"
             eyebrow={footer.headOffice}
             title={t("location.title")}
-            desc={t("location.desc")}
           />
           <div className={p.card} data-testid="location-card">
             <OfficialKoreanNotice notice={ui.officialNotice} />

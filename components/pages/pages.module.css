@@ -22,7 +22,7 @@
   list-style: none;
   font-size: 13px;
   line-height: 1.5;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .crumbs li {
   display: inline-flex;
@@ -87,7 +87,7 @@
   border-radius: var(--radius-surface);
   font-size: 15px;
   line-height: 1.7;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .emptyAction {
   margin: var(--space-stack-md) 0 0;
@@ -157,7 +157,7 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.7;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .actions {
   display: flex;
@@ -197,7 +197,7 @@
   gap: var(--space-inline-sm);
   margin: 0 0 var(--space-stack-xs);
   font-size: 13px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .articleTitle {
   margin: 0;
@@ -282,7 +282,7 @@
 .albumDesc {
   font-size: 14px;
   line-height: 1.6;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* T4-2 — 글 상세의 본문: 날짜 아래 · 사진 위. 폭은 읽기 좋은 길이로 */
@@ -303,5 +303,5 @@
 .pagerLabel {
   margin: 0;
   font-size: 14px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }

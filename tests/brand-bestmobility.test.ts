@@ -577,14 +577,14 @@ describe("9. 확정 통지의 계약 주체 줄", () => {
 // =============================================================================
 // 10. 2013 은 합자회사 베스트투어와 붙어 있다 — 홈 신뢰 바
 // =============================================================================
-describe("10. 개업 이력(2013)은 법정 상호와 같은 칸", () => {
-  test.for(["ko", "en"] as const)("홈 신뢰 바 (%s) — 개업 칸에 법정 상호가 있고 브랜드는 없다", async (locale) => {
+// 2026-12-28 사용자 메모로 칸의 작은 설명 줄(법정 상호 · 대표)을 지웠다 — 개업 연도를 브랜드 이름의 이력처럼 적지 않는 잠금은 남긴다.
+describe("10. 개업 이력(2013) 칸", () => {
+  test.for(["ko", "en"] as const)("홈 신뢰 바 (%s) — 개업 칸은 연도뿐이고 브랜드 이름은 없다", async (locale) => {
     state.locale = locale;
     const html = renderToStaticMarkup(await TrustBar());
     const since = esc(locale === "ko" ? `${COMPANY.establishedYear}년부터` : `Since ${COMPANY.establishedYear}`);
     const li = html.split("<li").find((part) => part.includes(since));
     expect(li, "개업 칸").toBeDefined();
-    expect(li!).toContain(esc(COMPANY.legalName));
     expect(li!.includes(esc(COMPANY.brandName))).toBe(false);
     expect(li!.includes(COMPANY.brandNameEn)).toBe(false);
   });

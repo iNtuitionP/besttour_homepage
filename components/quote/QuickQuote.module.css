@@ -129,7 +129,7 @@
 .summaryList dt {
   font-size: 12.5px;
   font-weight: 800;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .summaryList dd {
   margin: 0;
@@ -141,15 +141,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: var(--space-inline-xs);
   margin-top: var(--space-stack-xs);
-}
-.summaryHint {
-  margin: 0;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-secondary);
 }
 /* [수정] — 누르는 영역 높이 44px(P7-4 · 예전 36px) */
 .edit {
@@ -170,6 +164,19 @@
 .edit:focus-visible {
   outline: 3px solid var(--focus-ring);
   outline-offset: 2px;
+}
+
+/* 연결이 끊겼을 때의 [다시 시도] (시안 5) — 상자 폭을 다 쓴다 */
+.retry {
+  width: 100%;
+  max-width: none;
+  min-height: 48px;
+  margin-top: var(--space-stack-sm);
+  font-size: 16px;
+}
+.retry[aria-disabled="true"] {
+  opacity: 0.7;
+  cursor: progress;
 }
 
 .verbatim {
@@ -193,7 +200,7 @@
   margin: 0;
   font-size: 13.5px;
   font-weight: 700;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* 완료 화면 — quote.module.css .done 의 카드 틀(여백·테두리·그림자)은 대화상자 안에서 겹치므로 쓰지 않는다(글자 조각 클래스만 빌린다) */

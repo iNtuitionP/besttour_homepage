@@ -104,7 +104,6 @@ export async function Hero() {
           labels={{
             widget: t("widget.label"),
             title: t("widget.title"),
-            sub: t("widget.sub"),
             origin: t("widget.origin"),
             dest: t("widget.dest"),
             date: t("widget.date"),

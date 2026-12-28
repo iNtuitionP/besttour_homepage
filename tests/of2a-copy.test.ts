@@ -37,9 +37,12 @@ vi.mock("next-intl/server", async () => {
   };
 });
 
+// 이용 절차 아래 견적 버튼(시안 8)은 async 서버 컴포넌트라 renderToStaticMarkup 이 못 그린다 — 여기서 보는 문장과 무관하다(tests/uiux-confirm.test.ts 가 본다).
+vi.mock("@/components/legal/GuideQuoteCta", () => ({ GuideQuoteCta: () => null }));
+
 import { NextIntlClientProvider } from "next-intl";
 
-import GuidePage from "@/app/[locale]/(legal)/guide/page";
+import GuidePage from "@/app/[locale]/(site)/guide/page";
 import PrivacyPage from "@/app/[locale]/(legal)/privacy/page";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { RecentFeed } from "@/components/home/RecentFeed";
@@ -119,7 +122,7 @@ describe.each(["ko", "en"] as const)("1. 계약·대금 주체 문장 (%s) — �
     const code = codeOf("components/layout/Footer.tsx");
     expect(code).not.toMatch(/RELATED_COMPANY\.note/);
     expect(code).not.toMatch(/styles\.note\b/);
-    expect(codeOf("app/[locale]/(legal)/guide/page.tsx")).toMatch(/RELATED_COMPANY\.note/);
+    expect(codeOf("app/[locale]/(site)/guide/page.tsx")).toMatch(/RELATED_COMPANY\.note/);
   });
 });
 
@@ -184,30 +187,18 @@ describe.each(["ko", "en"] as const)("4. 접수 현황 공개 고지 (%s) — �
 });
 
 // =============================================================================
-// 5. 이용 방법 설명 줄바꿈
+// 5. 이용 방법 설명 — 2026-12-28 사용자 메모로 지웠다
 // =============================================================================
-describe.each(["ko", "en"] as const)("5. 이용 방법 설명 (%s) — 첫 문장 뒤에서 줄이 바뀐다", (locale) => {
-  const cat = locale === "ko" ? ko : en;
-  const lead = at(cat, "home.how.descLead") as string;
-  const body = at(cat, "home.how.descBody") as string;
-
-  test("카탈로그 — descLead·descBody 두 문장(옛 단일 키 desc 는 없다)", () => {
-    expect(typeof lead).toBe("string");
-    expect(typeof body).toBe("string");
-    expect(at(cat, "home.how.desc")).toBeUndefined();
-    if (locale === "ko") {
-      expect(lead).toBe("복잡한 절차는 저희가 대신합니다.");
-      expect(body).toBe("고객님은 출발지·도착지와 날짜, 인원만 알려 주시면 됩니다.");
-    } else {
-      expect(lead).toBe("We take care of the complicated parts.");
-      expect(body).toBe("All you need to do is tell us where you are going, when, and how many people.");
-    }
+describe.each(["ko", "en"] as const)("5. 이용 방법 설명 (%s) — 없다", (locale) => {
+  test("카탈로그 — descLead·descBody·desc 키가 없다", () => {
+    const cat = locale === "ko" ? ko : en;
+    for (const k of ["desc", "descLead", "descBody"]) expect(at(cat, `home.how.${k}`), k).toBeUndefined();
   });
 
-  test("렌더 — 설명 단락 안에서 첫 문장 · <br/> · 둘째 문장 순서", async () => {
+  test("렌더 — 제목 옆 설명 단락이 없다", async () => {
     state.locale = locale;
     const out = html(await HowItWorks());
-    const desc = /<p class="[^"]*desc[^"]*">([\s\S]*?)<\/p>/.exec(out)?.[1] ?? "";
-    expect(desc).toBe(`${esc(lead)}<br/>${esc(body)}`);
+    expect(out).toContain('id="how-h"');
+    expect(out).not.toMatch(/<p class="[^"]*_desc_/);
   });
 });

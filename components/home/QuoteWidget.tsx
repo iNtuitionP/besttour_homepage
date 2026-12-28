@@ -16,6 +16,7 @@
  *   - 선택지·라벨·법정 문구(verbatim·동의·청약철회)는 서버 Hero 가 props 로 넣는다. 이 파일에 한글 리터럴·원장 import 없음.
  * 인천공항을 고르면 보이던 공항 안내 한 줄(목업 .quote__air)은 사장님 요청 12(2026-10-10)로 지웠다 — 목업과 다르다.
  * 버튼 아래 작은 안내 두 줄(목업 .quote__note — 결제 안내 · 접수 안내)도 사장님 요청 7(2026-10-10 · T2-2)로 지웠다 — 목업과 다르다.
+ * 제목 아래 안내 한 줄(widget.sub)은 2026-12-28 사용자 메모("작은 회색 설명 다 없애 달라")로 지웠다.
  * 접수 안내 verbatim 은 모달의 제출 버튼 위와 완료 화면에서 보인다(legal.bookingNotice).
  */
 import { useTranslations } from "next-intl";
@@ -43,7 +44,6 @@ export interface QuoteGroup {
 export interface QuoteWidgetLabels {
   widget: string;
   title: string;
-  sub: string;
   origin: string;
   dest: string;
   date: string;
@@ -193,7 +193,6 @@ export function QuoteWidget({
           </p>
         ) : null}
         <h2 className={s.quoteTitle}>{labels.title}</h2>
-        <p className={s.quoteSub}>{labels.sub}</p>
       </div>
 
       <div className={s.quoteForm}>

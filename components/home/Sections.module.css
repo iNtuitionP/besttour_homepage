@@ -81,12 +81,6 @@
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.trustS {
-  display: block;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
 
 /* ── 이용 절차 4단계 (.steps) ─────────────────────────────────────────── */
 .steps {
@@ -155,7 +149,7 @@
   margin: 0;
   font-size: 12.5px;
   line-height: 1.7;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* ── 차량 5종 (.fleet/.bus) ──────────────────────────────────────────── */
@@ -239,7 +233,7 @@
   margin: 0;
   font-size: 13.5px;
   line-height: 1.65;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .busMeta {
   display: grid;
@@ -266,7 +260,7 @@
   font-size: 12.5px;
   font-weight: 600;
   line-height: 1.55;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .busMeta dd b {
   color: var(--text-primary);
@@ -280,7 +274,7 @@
   font-size: 12.5px;
   line-height: 1.7;
   text-align: center;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 
 /* ── 회사 소개 — 인사말 요약 (#company) ──────────────────────────────── */
@@ -298,12 +292,12 @@
   margin: var(--space-stack-sm) 0 0;
   font-size: 15.5px;
   line-height: 1.85;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .companySign {
   margin: var(--space-stack-md) 0 0;
   font-size: 14px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
 }
 .companySignOrg {
   display: block;
@@ -457,14 +451,14 @@
 .noticeDate {
   margin-left: auto;
   font-size: 12.5px;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   font-variant-numeric: tabular-nums;
 }
 .cscard {
   padding: var(--space-stack-lg) var(--space-inline-md);
   border-radius: var(--radius-surface);
   background: var(--bg-inverse);
-  color: var(--text-secondary-on-inverse);
+  color: var(--text-on-inverse);
 }
 .csTitle {
   margin: 0;
