@@ -7,6 +7,7 @@
  *   4. /privacy 렌더 — 시행 전: 상단 개정 예정 안내 + '자동 수집 장치' 절에 cookiesAddendum 미리보기("(시행일부터 적용)") · 표시 시행일 = 기존 ·
  *                      시행 후: 안내 없음 + addendum 이 절 본문에 이어 붙음 · 표시 시행일 = 개정 시행일. en 도 같은 구조(한국어 블록은 lang="ko").
  *   5. /privacy 는 /guide 와 같은 ISR(revalidate) — 정적이면 시행일에 저절로 바뀌지 않는다(리뷰 F6)
+ *   6. 2차 개정(이메일 문의 · 2026-12-29) — 항목·보유 기간·위탁 세 절에 미리 보이고 시행일부터 본문이 된다. 1차와 서로 간섭하지 않는다.
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -21,8 +22,8 @@ vi.mock("next-intl/server", () => ({
 
 import PrivacyPage, { revalidate as privacyRevalidate } from "@/app/[locale]/(legal)/privacy/page";
 import { isKstDateOnOrAfter } from "@/lib/kst";
-import { LEGAL_PAGES, PRIVACY_POLICY_REVISION, PRIVACY_POLICY_SECTIONS } from "@/lib/legal/disclosures";
-import { privacyEffectiveDate, privacyRevisionActive } from "@/lib/privacy-revision";
+import { COMPANY, LEGAL_PAGES, PRIVACY_NOTICE, PRIVACY_POLICY_REVISION, PRIVACY_POLICY_REVISION_EMAIL, PRIVACY_POLICY_SECTIONS, PROCESSORS } from "@/lib/legal/disclosures";
+import { privacyEffectiveDate, privacyRevisionActive, REVISIONS, upcomingPrivacyRevision } from "@/lib/privacy-revision";
 import { consentFields, privacyPolicyVersion } from "@/lib/reservations/consent";
 
 import { findUnmarkedHangul } from "./helpers/hangul-html";
@@ -53,7 +54,7 @@ afterEach(() => {
 
 describe("1. 원장 값 — 7일 전 공지 약속", () => {
   test("effectiveDate · announcedOn 은 YYYY-MM-DD 실존 날짜", () => {
-    for (const v of [REV.effectiveDate, REV.announcedOn]) {
+    for (const v of REVISIONS.flatMap((r) => [r.effectiveDate, r.announcedOn])) {
       expect(v).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(new Date(`${v}T00:00:00Z`).toISOString().slice(0, 10)).toBe(v);
     }
@@ -65,13 +66,16 @@ describe("1. 원장 값 — 7일 전 공지 약속", () => {
   };
 
   test("시행일 − 공지일 ≥ 7일 — 배포가 늦어지면 두 값을 함께 민다(사용자가 앞당긴 날짜만 예외)", () => {
-    const gap = (utcDay(REV.effectiveDate) - utcDay(REV.announcedOn)) / DAY;
-    expect(gap, `시행일이 공지일보다 앞설 수는 없다`).toBeGreaterThanOrEqual(0);
-    if (gap < 7) expect(SHORT_NOTICE_APPROVED[REV.effectiveDate], `시행일 ${REV.effectiveDate} − 공지일 ${REV.announcedOn} = ${gap}일 (승인 기록 없음)`).toBeTruthy();
+    for (const r of REVISIONS) {
+      const gap = (utcDay(r.effectiveDate) - utcDay(r.announcedOn)) / DAY;
+      expect(gap, `시행일이 공지일보다 앞설 수는 없다`).toBeGreaterThanOrEqual(0);
+      if (gap < 7) expect(SHORT_NOTICE_APPROVED[r.effectiveDate], `시행일 ${r.effectiveDate} − 공지일 ${r.announcedOn} = ${gap}일 (승인 기록 없음)`).toBeTruthy();
+    }
   });
 
-  test("개정 시행일은 기존 시행일보다 뒤다", () => {
-    expect(utcDay(REV.effectiveDate)).toBeGreaterThan(utcDay(OLD));
+  test("개정 목록은 시행일 오름차순이고 모두 기존 시행일보다 뒤다", () => {
+    const days = [OLD, ...REVISIONS.map((r) => r.effectiveDate)].map(utcDay);
+    expect(days).toEqual([...new Set(days)].sort((a, b) => a - b));
   });
 
   test("처리방침 '변경' 절이 약속하는 문구와 같은 7일이다", () => {
@@ -99,20 +103,20 @@ describe("2. 시행일 판정 — KST 달력 날짜, 서버 TZ 무관", () => {
   });
 
   test("privacyRevisionActive · privacyEffectiveDate — 시행 직전 = 기존 · 시행 00:00 KST = 개정", () => {
-    expect(privacyRevisionActive(BEFORE)).toBe(false);
-    expect(privacyRevisionActive(EDGE_BEFORE)).toBe(false);
-    expect(privacyRevisionActive(EDGE_AT)).toBe(true);
-    expect(privacyRevisionActive(AFTER)).toBe(true);
+    expect(privacyRevisionActive(BEFORE, REV)).toBe(false);
+    expect(privacyRevisionActive(EDGE_BEFORE, REV)).toBe(false);
+    expect(privacyRevisionActive(EDGE_AT, REV)).toBe(true);
+    expect(privacyRevisionActive(AFTER, REV)).toBe(true);
     expect(privacyEffectiveDate(BEFORE)).toBe(OLD);
     expect(privacyEffectiveDate(EDGE_BEFORE)).toBe(OLD);
     expect(privacyEffectiveDate(EDGE_AT)).toBe(REV.effectiveDate);
     expect(privacyEffectiveDate(AFTER)).toBe(REV.effectiveDate);
   });
 
-  test("헬퍼가 원장 두 상수에서만 날짜를 읽는다 — 날짜 리터럴이 없다", () => {
+  test("헬퍼가 원장 상수에서만 날짜를 읽는다 — 날짜 리터럴이 없다", () => {
     const code = codeOf("lib/privacy-revision.ts");
     expect(code).not.toMatch(/\d{4}-\d{2}-\d{2}/);
-    expect(code).toMatch(/PRIVACY_POLICY_REVISION\.effectiveDate/);
+    expect(REVISIONS).toEqual([PRIVACY_POLICY_REVISION, PRIVACY_POLICY_REVISION_EMAIL]);
     expect(code).toMatch(/LEGAL_PAGES\.privacy\.effectiveDate/);
   });
 });
@@ -185,7 +189,7 @@ describe("4. /privacy 렌더 — 시행 전 · 시행 후", () => {
   test.each(["ko", "en"] as const)("%s · 시행일 00:00 KST 이후 — 안내 없음 · addendum 이 절 본문에 이어 붙음 · 표시 시행일 = 개정 시행일", async (locale) => {
     for (const now of [EDGE_AT, AFTER]) {
       const html = await render(locale, now);
-      expect(html).not.toContain('data-testid="privacy-revision-notice"');
+      expect(html).not.toContain(esc(REV.summary)); // 1차 안내는 끝났다(2차 개정 예정 안내는 있을 수 있다 — §6)
       expect(time(html)).toBe(REV.effectiveDate);
       const sec = cookiesSection(html);
       expect(sec).toContain(esc(cookiesBody));
@@ -238,13 +242,106 @@ describe("5. /privacy ISR · 소스 연결", () => {
     expect(codeOf("app/[locale]/(site)/guide/page.tsx")).toMatch(/export const revalidate = 600;/);
   });
 
-  test("페이지는 헬퍼(privacyRevisionActive · privacyEffectiveDate)와 원장 상수를 쓴다 — 날짜 비교를 직접 하지 않는다", () => {
+  test("페이지는 헬퍼(privacyRevisionActive · upcomingPrivacyRevision · privacyEffectiveDate)와 원장 상수를 쓴다 — 날짜 비교를 직접 하지 않는다", () => {
     const src = codeOf("app/[locale]/(legal)/privacy/page.tsx");
-    expect(src).toMatch(/privacyRevisionActive\(\s*now\s*\)/);
+    expect(src).toMatch(/privacyRevisionActive\(\s*now\s*,\s*revision\s*\)/);
+    expect(src).toMatch(/upcomingPrivacyRevision\(\s*now\s*\)/);
     expect(src).toMatch(/privacyEffectiveDate\(\s*now\s*\)/);
     expect(src).toMatch(/PRIVACY_POLICY_REVISION\.cookiesAddendum/);
-    expect(src).toMatch(/PRIVACY_POLICY_REVISION\.summary/);
+    expect(src).toMatch(/upcoming\.summary/);
     expect(src).not.toMatch(/LEGAL_PAGES\.privacy\.effectiveDate/);
     expect(src).not.toMatch(/toKstDateString|isKstDateOnOrAfter/);
+  });
+});
+
+describe("6. 2차 개정 — 이메일 문의 (2026-12-29)", () => {
+  const MAIL = PRIVACY_POLICY_REVISION_EMAIL;
+  const START = new Date(`${MAIL.effectiveDate}T00:00:00+09:00`);
+  const PENDING = [new Date(START.getTime() - 2 * DAY), new Date(START.getTime() - 1)];
+  const ACTIVE = [START, new Date(START.getTime() + 3 * DAY)];
+  const render = async (locale: "ko" | "en", now: Date) => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(now);
+    return renderToStaticMarkup(await PrivacyPage(params(locale)));
+  };
+  const section = (html: string, key: string) => new RegExp(`<section[^>]*data-section-key="${key}"[^>]*>([\\s\\S]*?)</section>`).exec(html)?.[1] ?? "";
+  const PARTS = [
+    ["items", MAIL.itemsAddendum],
+    ["retention", MAIL.retentionAddendum],
+    ["processors", MAIL.processor.name],
+  ] as const;
+
+  test("판정 — 시행 전에는 1차 시행일이 유효하고 2차가 '예정' · 시행일 00:00 KST 부터 2차 시행일 · 예정 없음", () => {
+    for (const now of PENDING) {
+      expect(privacyEffectiveDate(now)).toBe(REV.effectiveDate);
+      expect(privacyPolicyVersion(now)).toBe(REV.effectiveDate);
+      expect(upcomingPrivacyRevision(now)).toBe(MAIL);
+    }
+    for (const now of ACTIVE) {
+      expect(privacyEffectiveDate(now)).toBe(MAIL.effectiveDate);
+      expect(privacyPolicyVersion(now)).toBe(MAIL.effectiveDate);
+      expect(upcomingPrivacyRevision(now)).toBeNull();
+    }
+    expect(upcomingPrivacyRevision(BEFORE)).toBe(REV); // 둘 다 예정이면 먼저 올 것
+  });
+
+  test.each(["ko", "en"] as const)("%s · 시행 전 — 안내 상자(2차 요약) + 세 절에 '시행일부터 적용' 표지와 함께 한 번씩 · 1차 문단은 본문 그대로", async (locale) => {
+    for (const now of PENDING) {
+      const html = await render(locale, now);
+      const notice = /<aside[^>]*data-testid="privacy-revision-notice"[^>]*>([\s\S]*?)<\/aside>/.exec(html)?.[1] ?? "";
+      expect(notice).toContain(esc(MAIL.summary));
+      expect(html).toContain(`<time dateTime="${REV.effectiveDate}"`);
+      for (const [key, text] of PARTS) {
+        const sec = section(html, key);
+        expect(count(sec, esc(text)), key).toBe(1);
+        expect(sec, key).toMatch(new RegExp(`data-legal="${key}-addendum"[^>]*data-state="pending"`));
+        expect(sec, key).toContain(`data-legal="${key}-addendum-mark"`);
+      }
+      expect(section(html, "cookies")).toMatch(/data-legal="cookies-addendum"[^>]*data-state="active"/);
+      if (locale === "en") expect(findUnmarkedHangul(html)).toEqual([]);
+    }
+  });
+
+  test.each(["ko", "en"] as const)("%s · 시행일부터 — 안내 상자·표지 없음 · 세 절의 본문이 된다 · 표시 시행일 = 2차", async (locale) => {
+    for (const now of ACTIVE) {
+      const html = await render(locale, now);
+      expect(html).not.toContain('data-testid="privacy-revision-notice"');
+      expect(html).not.toContain("-addendum-mark");
+      expect(html).toContain(`<time dateTime="${MAIL.effectiveDate}"`);
+      for (const [key, text] of PARTS) expect(count(section(html, key), esc(text)), key).toBe(1);
+      if (locale === "en") expect(findUnmarkedHangul(html)).toEqual([]);
+    }
+  });
+
+  test("이력 — '처리방침의 변경' 절에 시행된 개정만, 최근 것부터 남는다 · 이력의 날짜는 원장 시행일과 같다", async () => {
+    for (const r of REVISIONS) {
+      const [y, m, d] = r.effectiveDate.split("-").map(Number);
+      expect(r.history.startsWith(`${y}년 ${m}월 ${d}일 시행: `), r.effectiveDate).toBe(true);
+    }
+    const changes = async (now: Date) => section(await render("ko", now), "changes");
+    const none = await changes(BEFORE);
+    for (const r of REVISIONS) expect(none).not.toContain(esc(r.history));
+    for (const now of PENDING) {
+      const sec = await changes(now);
+      expect(count(sec, esc(REV.history))).toBe(1);
+      expect(sec).not.toContain(esc(MAIL.history));
+    }
+    for (const now of ACTIVE) {
+      const sec = await changes(now);
+      expect(count(sec, esc(REV.history))).toBe(1);
+      expect(count(sec, esc(MAIL.history))).toBe(1);
+      expect(sec.indexOf(esc(MAIL.history))).toBeLessThan(sec.indexOf(esc(REV.history)));
+    }
+  });
+
+  test("문안 — 동의받는 항목과 구분해 근거를 밝히고, 보유 기간은 접수 고지와 같은 1년·5년 + 불만·분쟁 기록 3년이다", () => {
+    for (const s of ["동의를 받아 처리합니다", "이메일 주소", "보낸 사람 이름", "제15조제1항제4호", "같은 항 제2호", "여권번호"]) expect(MAIL.itemsAddendum).toContain(s);
+    for (const n of ["1년", "5년"]) {
+      expect(PRIVACY_NOTICE.retention).toContain(n);
+      expect(MAIL.retentionAddendum).toContain(n);
+    }
+    expect(MAIL.retentionAddendum).toMatch(/불만 또는 분쟁처리에 관한 기록은 3년간/); // 전자상거래법 시행령 §6①4호
+    expect(PROCESSORS.map((p) => p.name)).not.toContain(MAIL.processor.name); // 시행 전에 위탁 표에 섞이지 않는다
+    expect(COMPANY.email).toMatch(/@bestour\.co\.kr$/);
   });
 });

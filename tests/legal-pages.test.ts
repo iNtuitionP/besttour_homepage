@@ -333,6 +333,7 @@ export const LEGAL_MAPPING: readonly MappingRow[] = [
   { law: "PIPA §30② — 처리방침 제목·시행일 공개", ledgerKey: "LEGAL_PAGES.privacy", page: "/privacy" },
   // OF3-H(2026-10-22): 시행 7일 전 공지 — 개정 예정 안내(요약·시행일) + '자동 수집 장치' 개정 문단(네이버 프리미엄 로그 분석). 판정은 lib/privacy-revision.ts.
   { law: "PIPA §30② · 시행령 §31②·§31①2호 — 처리방침 개정 예정 공지와 자동 수집 장치 개정 문단(OF3-H)", ledgerKey: "PRIVACY_POLICY_REVISION", page: "/privacy" },
+  { law: "PIPA §15①4호·§22③·§26②·§30① — 이메일 문의의 처리 항목·근거·보유 기간·수탁자(2차 개정 2026-12-29)", ledgerKey: "PRIVACY_POLICY_REVISION_EMAIL", page: "/privacy" },
   // ── 공통 셸 ──
   { law: "시행규칙 §7② — 법정 문서 링크 상시 노출", ledgerKey: "LEGAL_LINKS", page: "(legal)/layout" },
 ];
