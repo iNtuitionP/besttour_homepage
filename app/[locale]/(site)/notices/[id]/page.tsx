@@ -86,7 +86,6 @@ export default async function NoticeDetailPage({ params }: { params: Params }) {
         homeLabel={tc("home")}
         crumbs={[{ href: "/notices", label: tMenu("notices") }]}
         current={notice.title}
-        eyebrow={tMenu("notices")}
         title={notice.title}
         contentLang={lang}
       />

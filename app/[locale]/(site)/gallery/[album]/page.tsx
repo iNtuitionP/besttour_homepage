@@ -111,7 +111,6 @@ export default async function AlbumDetailPage({ params, searchParams }: { params
         homeLabel={tc("home")}
         crumbs={[{ href: "/gallery", label: tMenu("gallery") }]}
         current={album.title}
-        eyebrow={tMenu("gallery")}
         title={album.title}
         desc={album.description ?? undefined}
         contentLang={lang}

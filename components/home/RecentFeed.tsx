@@ -34,7 +34,7 @@ export async function RecentFeed({
   return (
     <section id="recent" className={`${h.sectionTight} ${h.toneLav}`} aria-labelledby="recent-h" data-section="recent">
       <div className={h.wrap}>
-        <SectionHead id="recent-h" eyebrow={t("eyebrow")} title={t.rich("title", RICH)} split={false} />
+        <SectionHead id="recent-h" title={t.rich("title", RICH)} split={false} />
         <ul className={s.feed} aria-label={t("listLabel")} data-testid="recent-feed">
           {items.map((item, i) => (
             <li key={`${i}-${item.departDateKst}`} className={s.tick}>

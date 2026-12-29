@@ -19,7 +19,7 @@ export async function RoutesSection({ routes }: { routes: readonly ShowcaseRoute
   return (
     <section id="routes" className={`${h.section} ${h.toneWhite}`} aria-labelledby="routes-h" data-section="routes">
       <div className={h.wrap}>
-        <SectionHead id="routes-h" eyebrow={t("eyebrow")} title={t.rich("title", RICH)} split={false} />
+        <SectionHead id="routes-h" title={t.rich("title", RICH)} split={false} />
         <KrMap routes={routes} />
       </div>
     </section>

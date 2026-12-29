@@ -26,23 +26,6 @@
 .pageHead {
   padding: var(--space-stack-lg) 0 var(--space-stack-sm);
 }
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-inline-xs);
-  margin: 0;
-  font-size: 12.5px;
-  font-weight: 800;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--text-brand);
-}
-.eyebrow::before {
-  content: "";
-  width: 20px;
-  height: 2px;
-  background: var(--accent-decorative);
-}
 .title {
   margin: var(--space-stack-xs) 0 0;
   font-size: clamp(24px, 5vw, 32px);

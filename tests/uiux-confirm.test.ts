@@ -105,7 +105,7 @@ describe("시안 4 — 견적 칸 글자", () => {
         today: "2026-12-28",
         placeholder: "P",
         fieldLabel: "F",
-        labels: { prev: "", next: "", monthYear: "", dialog: "" },
+        labels: { prev: "", next: "", monthYear: "", dialog: "", close: "" },
         dateLabels: publicDateLabels(at(CATALOGS[locale], "common.dates")),
       }),
     );

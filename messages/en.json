@@ -108,20 +108,21 @@
         "date": "Departure date",
         "returnDate": "Return date",
         "departTime": "Departure time",
-        "returnTime": "Return time (optional)",
+        "returnTime": "Return time",
         "timePlaceholder": "Select",
-        "timeNone": "Not set",
+        "timeNone": "Optional",
         "pax": "Passengers",
         "groupAirport": "Airport",
         "groupRegions": "Provinces & metropolitan cities",
         "sigungu": "City / county / district",
-        "sigunguAll": "All",
+        "sigunguAll": "All of {region}",
         "calendar": {
           "placeholder": "Select date",
           "prevMonth": "Previous month",
           "nextMonth": "Next month",
           "monthYear": "{month} {year}",
-          "dialog": "Choose {field}"
+          "dialog": "Choose {field}",
+          "close": "Close calendar"
         },
         "cta": "Request a quote",
         "errors": {
@@ -139,7 +140,6 @@
       }
     },
     "routes": {
-      "eyebrow": "Popular routes",
       "title": "Popular routes, <ac>quotes at a glance</ac>"
     },
     "krmap": {
@@ -161,20 +161,15 @@
       "intake": "24-hour online requests"
     },
     "how": {
-      "eyebrow": "How it works",
       "title": "From request to payment in just <ac>four steps</ac>"
     },
     "fleet": {
-      "eyebrow": "Vehicles",
       "title": "<ac>{count} types</ac> of purple bus, matched to your group size",
       "seat": "{n}-seat",
-      "capacityLabel": "Capacity",
-      "capacity": "Up to <b>{n} people</b>",
       "cta": "Request a quote",
       "disc": "Seating capacity and options may vary slightly depending on the vehicle assigned."
     },
     "company": {
-      "eyebrow": "About us",
       "lead": "Bestour · Bestmobility is with you on every precious journey.",
       "body": [
         "Greetings.",
@@ -193,12 +188,10 @@
       "signaturePrefix": "CEO"
     },
     "gallery": {
-      "eyebrow": "Gallery",
       "title": "Places the purple bus <ac>has been</ac>",
       "more": "View the full gallery"
     },
     "notice": {
-      "eyebrow": "Notices",
       "title": "Customer support <ac>news</ac>",
       "category": { "info": "Info", "notice": "Notice", "airport": "Airport" },
       "csTitle": "Customer support",
@@ -210,7 +203,6 @@
       "hideToday": "Don't show again today"
     },
     "recentFeed": {
-      "eyebrow": "Recent quote requests",
       "title": "People who recently <ac>requested quotes</ac>",
       "listLabel": "Recent quote requests",
       "statusNew": "Received",
@@ -295,7 +287,6 @@
       "title": "Check Booking — {brand}",
       "description": "Check the status of your charter bus booking request with the mobile number and name you used for your request."
     },
-    "eyebrow": "Check Booking",
     "title": "Check your booking request",
     "form": {
       "required": "Required",
@@ -381,10 +372,7 @@
         "title": "{brand} Vehicles · Insurance",
         "description": "Seating capacity and features of each charter bus type, and information on vehicle insurance."
       },
-      "empty": "Vehicle information is being prepared. Tell us your dates and group size, and we will suggest a suitable vehicle.",
-      "insurance": {
-        "eyebrow": "Insurance"
-      }
+      "empty": "Vehicle information is being prepared. Tell us your dates and group size, and we will suggest a suitable vehicle."
     },
     "notices": {
       "meta": {

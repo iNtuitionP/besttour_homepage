@@ -32,8 +32,8 @@ const FONT_CSS = "styles/pretendard.css";
 const FONT_DIR = "public/fonts/pretendard";
 const FONT_URL_PREFIX = "/fonts/pretendard/";
 
-/** 브리프 §① 의 스택 — 글자 그대로. */
-const STACK = '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
+/** 브리프 §① 의 스택 + 시안 2차 7번의 임시 글꼴 "Pretendard Fallback"(기기의 Arial 을 Pretendard 폭에 맞춘 것 — tests/uiux-confirm-2.test.ts). */
+const STACK = '"Pretendard Variable", Pretendard, "Pretendard Fallback", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif';
 
 function walk(absDir: string): string[] {
   if (!existsSync(absDir)) return [];

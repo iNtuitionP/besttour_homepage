@@ -39,7 +39,7 @@
     "menu": {
       "about": "회사소개",
       "fleet": "차량소개 · 보험내용",
-      "quote": "견적요청",
+      "quote": "견적 신청",
       "reservationCheck": "예약확인",
       "notices": "공지사항",
       "guide": "이용안내",
@@ -115,13 +115,14 @@
         "groupAirport": "공항",
         "groupRegions": "전국 시도",
         "sigungu": "시·군·구",
-        "sigunguAll": "전체",
+        "sigunguAll": "{region} 전체",
         "calendar": {
           "placeholder": "날짜 선택",
           "prevMonth": "이전 달",
           "nextMonth": "다음 달",
           "monthYear": "{year}년 {month}월",
-          "dialog": "{field} 선택"
+          "dialog": "{field} 선택",
+          "close": "달력 닫기"
         },
         "cta": "견적 신청하기",
         "errors": {
@@ -139,7 +140,6 @@
       }
     },
     "routes": {
-      "eyebrow": "대표 노선",
       "title": "대표 노선, <ac>미리 보는 견적</ac>"
     },
     "krmap": {
@@ -161,20 +161,15 @@
       "intake": "24시간 접수"
     },
     "how": {
-      "eyebrow": "이용 방법",
       "title": "신청부터 결제까지, 단 <ac>네 단계</ac>"
     },
     "fleet": {
-      "eyebrow": "차량소개",
       "title": "보라색버스 <ac>{count}종</ac>, 인원에 맞춰 안내합니다",
       "seat": "{n}인승",
-      "capacityLabel": "정원",
-      "capacity": "최대 <b>{n}명</b>",
       "cta": "견적 신청하기",
       "disc": "차종별 정원·옵션은 배차 차량에 따라 일부 다를 수 있습니다."
     },
     "company": {
-      "eyebrow": "회사소개",
       "lead": "고객의 소중한 여정, 베스트투어·베스트모빌리티가 함께합니다.",
       "body": [
         "안녕하십니까.",
@@ -193,12 +188,10 @@
       "signaturePrefix": "CEO"
     },
     "gallery": {
-      "eyebrow": "갤러리",
       "title": "보라색버스가 다녀온 <ac>자리들</ac>",
       "more": "갤러리 전체 보기"
     },
     "notice": {
-      "eyebrow": "공지사항",
       "title": "고객센터 <ac>소식</ac>",
       "category": { "info": "안내", "notice": "공지", "airport": "공항" },
       "csTitle": "고객센터",
@@ -210,7 +203,6 @@
       "hideToday": "오늘 하루 보지 않기"
     },
     "recentFeed": {
-      "eyebrow": "최근 견적현황",
       "title": "최근 <ac>견적 받은</ac> 분들",
       "listLabel": "최근 견적 접수 내역",
       "statusNew": "접수",
@@ -295,7 +287,6 @@
       "title": "예약확인 — {brand}",
       "description": "견적 신청 때 적으신 휴대폰 번호와 예약자 이름으로 전세버스 예약 접수 상태를 확인합니다."
     },
-    "eyebrow": "예약확인",
     "title": "예약 접수 확인",
     "form": {
       "required": "필수",
@@ -381,10 +372,7 @@
         "title": "{brand} 차량소개 · 보험내용",
         "description": "전세버스 차종별 정원과 특징, 차량 보험 안내입니다."
       },
-      "empty": "차량 정보를 준비 중입니다. 일정과 인원을 알려 주시면 맞는 차량으로 안내해 드립니다.",
-      "insurance": {
-        "eyebrow": "보험내용"
-      }
+      "empty": "차량 정보를 준비 중입니다. 일정과 인원을 알려 주시면 맞는 차량으로 안내해 드립니다."
     },
     "notices": {
       "meta": {

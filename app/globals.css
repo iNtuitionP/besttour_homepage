@@ -16,9 +16,32 @@ body {
  * @font-face 는 styles/pretendard.css(자체 호스팅 · 루트 레이아웃이 import). "Pretendard" 는 PC 에 설치된 정적판,
  * 그 뒤는 글꼴을 받기 전·받지 못했을 때의 시스템 글꼴(macOS·iOS Apple SD 고딕 · Windows 맑은 고딕)이다.
  * 모듈 CSS 는 글꼴을 정하지 않는다 — tests/pretendard.test.ts 가 허용 목록 없이 잠근다.
+ *
+ * "Pretendard Fallback" — 글꼴이 도착하기 전 0.5초쯤 영문·숫자에 쓰는 기기의 Arial 을 Pretendard 폭에 맞춘 것이다(시안 2차 7번 · 2026-12-29).
+ * 도착하는 순간 줄 수가 바뀌어 화면이 밀리던 것을 막는다. 비율은 홈 영문 문구 3,282자의 폭을 재서 정했다: 보통 굵기는 Arial 의
+ * 100.5~102.3%, 굵은 글씨는 Arial Bold 의 96.8~100.2%. 높이(ascent·descent)는 Pretendard 의 95.2%·24.1% 를 비율로 나눈 값이다.
+ * 한글은 Arial 에 없어 예전처럼 기기의 한글 글꼴로 보인다. Arial 이 없는 기기(안드로이드)는 이 줄을 건너뛴다.
  */
+@font-face {
+  font-family: "Pretendard Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 45 599;
+  size-adjust: 101%;
+  ascent-override: 94%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Pretendard Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 920;
+  size-adjust: 99%;
+  ascent-override: 96%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
 body {
-  font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-family: "Pretendard Variable", Pretendard, "Pretendard Fallback", -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

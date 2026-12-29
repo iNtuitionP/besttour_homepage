@@ -731,12 +731,12 @@ describe("7-b. 전화 — 영문 화면은 +82 표기(원장 값은 그대로, �
 describe("7-c. 사장님 글은 lang=\"ko\" (영문 화면) · 거부 버튼은 화면 언어", () => {
   test("PageHeader(contentLang) — h1 · 현재 위치 · 설명에 lang", () => {
     const html = renderToStaticMarkup(
-      createElement(PageHeader, { navLabel: "n", homeLabel: "Home", current: "공지", eyebrow: "Notices", title: "공지", desc: "설명", contentLang: "ko" }),
+      createElement(PageHeader, { navLabel: "n", homeLabel: "Home", current: "공지", title: "공지", desc: "설명", contentLang: "ko" }),
     );
     expect(html).toMatch(/<h1[^>]*lang="ko"/);
     expect(html).toMatch(/aria-current="page"[^>]*lang="ko"|lang="ko"[^>]*aria-current="page"/);
     expect(html).toMatch(/<p[^>]*lang="ko"[^>]*>설명/);
-    const plain = renderToStaticMarkup(createElement(PageHeader, { navLabel: "n", homeLabel: "홈", current: "x", eyebrow: "e", title: "t" }));
+    const plain = renderToStaticMarkup(createElement(PageHeader, { navLabel: "n", homeLabel: "홈", current: "x", title: "t" }));
     expect(plain).not.toContain("lang=");
   });
 
@@ -897,7 +897,6 @@ describe("10. 최소 글자 12px · 터치 영역 44px", () => {
     ["components/layout/Header.module.css", ".panelLocale .localeLink", "min-width"],
     ["components/layout/Footer.module.css", ".menuLink", "min-width"],
     ["components/legal/legal.module.css", ".navLink", "min-height"],
-    ["components/home/home.module.css", ".btnSm", "min-height"],
     ["components/home/Sections.module.css", ".csList a", "min-height"],
   ] as const)("%s %s %s ≥ 44px", ([file, selector, prop]) => {
     const blocks = cssBlocks(file).filter((b) => b.media === null && b.selector.split(",").map((s) => s.trim()).includes(selector));

@@ -43,7 +43,7 @@ export async function NoticeSection({ notices }: { notices: readonly Notice[] })
     <section id="notice" className={`${h.section} ${h.toneWhite}`} aria-labelledby="notice-h" data-section="notice">
       <div className={`${h.wrap} ${s.noticeGrid}`}>
         <div>
-          <SectionHead id="notice-h" eyebrow={t("eyebrow")} title={t.rich("title", RICH)} split={false} />
+          <SectionHead id="notice-h" title={t.rich("title", RICH)} split={false} />
           <ul className={s.notices} data-testid="notice-list">
             {notices.map((n) => {
               const date = noticeDate(n.publishedAt);

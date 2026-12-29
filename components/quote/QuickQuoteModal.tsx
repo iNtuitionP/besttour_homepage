@@ -24,12 +24,15 @@
  *   - 접근성: role=dialog · aria-modal · aria-labelledby(제목) · 열릴 때 이름 칸으로 포커스 · Tab 가둠 · ESC 닫기 · 배경 스크롤 잠금.
  *     닫힌 뒤 여는 버튼으로 포커스를 돌려주는 것은 위젯이 한다(onClose).
  *   - 개인정보는 이 컴포넌트의 상태에만 있다 — props·URL·저장소(localStorage·sessionStorage)에 싣지 않는다. 닫으면 사라진다.
+ *   - '뒤로' 는 이 창만 닫는다(시안 2차 1번 · components/ui/back-close.ts) — 화면을 다 덮어 새 페이지처럼 보여 '뒤로' 를 누르기 쉽다.
+ *     제목과 닫기는 맨 위에 붙은 한 줄을 따로 쓴다(시안 2차 3번) — 떠 있던 ×가 환불 안내를 가렸다.
  */
 import { useTranslations } from "next-intl";
 import { useActionState, useCallback, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 
 import { requestQuoteFormToken } from "@/actions/quote-form-token";
 import { submitReservation } from "@/actions/reservation";
+import { useBackClose } from "@/components/ui/back-close";
 import { Link } from "@/i18n/navigation";
 import { trackNaverLead } from "@/lib/analytics/naver-wcs";
 import type { ContactPhone } from "@/lib/contact-phone";
@@ -126,6 +129,10 @@ export function QuickQuoteModal(props: QuickQuoteModalProps) {
 
 function ModalShell({ onClose, onEdit, onWidgetErrors, onSubmitted, ...common }: QuickQuoteModalProps) {
   const t = useTranslations("quote.modal");
+  const tWidget = useTranslations("home.hero.widget");
+  // '뒤로' = 창 닫기. 화면의 단추(× · [수정] · 완료 화면의 닫기)와 Esc 도 같은 길로 닫아 늘린 기록을 되돌린다.
+  const requestClose = useBackClose(true, onClose);
+  const close = () => requestClose(onClose);
   const titleId = useId();
   const backdropRef = useRef<HTMLDivElement | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
@@ -198,7 +205,7 @@ function ModalShell({ onClose, onEdit, onWidgetErrors, onSubmitted, ...common }:
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Escape") {
       e.stopPropagation();
-      onClose();
+      close();
       return;
     }
     if (e.key !== "Tab") return;
@@ -235,21 +242,24 @@ function ModalShell({ onClose, onEdit, onWidgetErrors, onSubmitted, ...common }:
         data-testid="quick-quote-dialog"
         data-state={done ? "done" : "form"}
       >
-        <button type="button" className={m.close} onClick={onClose} aria-label={t("close")} data-testid="quick-quote-close">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M6 6l12 12M18 6 6 18" />
-          </svg>
-        </button>
+        <div className={m.bar}>
+          <p className={m.barTitle}>{tWidget("title")}</p>
+          <button type="button" className={m.close} onClick={close} aria-label={t("close")} data-testid="quick-quote-close">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
         <div className={m.body}>
           {done ? (
-            <QuickQuoteDone bookingNotice={common.legal.bookingNotice} tel={common.legal.tel} onClose={onClose} titleId={titleId} />
+            <QuickQuoteDone bookingNotice={common.legal.bookingNotice} tel={common.legal.tel} onClose={close} titleId={titleId} />
           ) : (
             <QuickQuoteForm
               {...common}
               formToken={formToken}
               offline={offline}
               onRetry={loadFormToken}
-              onEdit={onEdit}
+              onEdit={() => requestClose(onEdit)}
               onWidgetErrors={onWidgetErrors}
               onStaleToken={loadFormToken}
               onDone={() => {
@@ -626,7 +636,8 @@ export function QuickQuoteDone({
       </p>
       <p className={s.doneSub}>{t("sub", { tel: tel.display })}</p>
       <div className={m.doneActions}>
-        <Link href="/reservation/check" className={`${s.btn} ${s.btnSubmit}`} data-testid="quick-quote-check">
+        {/* replace — 창이 늘린 기록 자리에 예약 확인이 들어간다. 그 화면에서 '뒤로' 한 번이면 홈이다 */}
+        <Link href="/reservation/check" replace className={`${s.btn} ${s.btnSubmit}`} data-testid="quick-quote-check">
           {t("check")}
         </Link>
         <a href={tel.href} className={`${s.btn} ${s.btnPrev}`} data-testid="quick-quote-call">

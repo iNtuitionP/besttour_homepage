@@ -6,7 +6,7 @@
  * px 는 타이포·선 두께·포커스 링 오프셋에만 남는다.
  */
 
-/* ── 페이지 헤더 (브레드크럼 + eyebrow + h1) ─────────────────────────── */
+/* ── 페이지 헤더 (브레드크럼 + h1) ───────────────────────────────────── */
 .pageHead {
   padding: var(--space-stack-lg) 0 var(--space-stack-xl);
   background: var(--bg-surface);

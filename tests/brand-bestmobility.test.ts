@@ -446,7 +446,7 @@ describe.each(["ko", "en"] as const)("7. /about 회사 정보 (%s)", (locale) =>
     const head = findEl(tree, (el) => el.type === SectionHead && el.props.id === "facts-h");
     expect(head, "facts 구역 SectionHead").toBeDefined();
     const html = renderToStaticMarkup(head!);
-    expect(html).not.toContain(`class="${h.eyebrow}"`);
+    expect(html).not.toMatch(/<p\b/);
     expect(html).toContain(`<h2 class="${h.title}" id="facts-h">${esc(ledgerUi(locale).labels.footer.companyInfo)}</h2>`);
   });
 });
@@ -461,12 +461,10 @@ describe("7. 카탈로그 · 소스", () => {
     expect(codeOf("app/[locale]/(site)/about/page.tsx")).not.toMatch(/\.operator\b/);
   });
 
-  test("SectionHead 소제목은 선택 — 넘기지 않거나 빈 값이면 <p> 를 남기지 않는다 · 넘기면 예전 그대로", () => {
-    const none = renderToStaticMarkup(SectionHead({ id: "x", title: "T" }));
-    expect(none).not.toContain(`class="${h.eyebrow}"`);
-    expect(none).toContain(`<h2 class="${h.title}" id="x">T</h2>`);
-    expect(renderToStaticMarkup(SectionHead({ id: "x", eyebrow: "", title: "T" }))).not.toContain(`class="${h.eyebrow}"`);
-    expect(renderToStaticMarkup(SectionHead({ id: "x", eyebrow: "E", title: "T" }))).toContain(`<p class="${h.eyebrow}">E</p><h2`);
+  test("SectionHead 는 제목만 그린다 — 소제목 자리가 없다(시안 2차 8번) · 설명을 넘기지 않으면 <p> 0", () => {
+    const html = renderToStaticMarkup(SectionHead({ id: "x", title: "T" }));
+    expect(html).not.toMatch(/<p\b/);
+    expect(html).toContain(`<h2 class="${h.title}" id="x">T</h2>`);
   });
 });
 

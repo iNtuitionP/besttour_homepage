@@ -3,7 +3,7 @@
  *
  *   3  /about 맨 위의 작은 글씨 소제목(eyebrow) "회사소개" 삭제 — 페이지 머리(PageHeader)와 인사말 구역(CompanyIntro)에
  *      겹쳐 있던 두 개를 /about 에서만 숨긴다. 큰 제목(h1)·인사말 제목(h2)은 남긴다(결정 13 · 접근성).
- *      같은 컴포넌트를 쓰는 다른 화면(홈 #company · /fleet · /gallery · /notices)은 그대로다 — 선택 prop 이라 넘기지 않으면 예전과 같다.
+ *      2026-12-29 시안 2차 8번(사용자 A안): 다른 화면의 소제목도 전부 걷었다 — prop 자체가 없다. 전수 검사는 tests/uiux-confirm-2.test.ts.
  *   9  /about 회사 정보 표의 개업 값 "2013년부터" → "2013년"(en "Since 2013" → "2013"). 새 키 pages.about.facts.sinceValue.
  *      홈 신뢰 바(home.trust.since "2013년부터")는 그대로다(결정 13).
  *
@@ -73,8 +73,6 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const count = (html: string, s: string) => html.split(s).length - 1;
 const YEAR = String(COMPANY.establishedYear);
 const params = (locale: string) => ({ params: Promise.resolve({ locale }) });
-/** 소제목 <p> 의 class 속성 — 홈 섹션 헤드와 같은 클래스(home.module.css .eyebrow) */
-const EYEBROW_ATTR = `class="${h.eyebrow}"`;
 
 type El = ReactElement<Record<string, unknown>>;
 /** 반환된 JSX 트리에서 조건에 맞는 첫 요소 — 비동기 자식(CompanyIntro)은 그리지 않고 props 만 본다. */
@@ -102,9 +100,7 @@ async function aboutTree(locale: "ko" | "en"): Promise<ReactNode> {
   return AboutPage(params(locale));
 }
 
-test("전제: 소제목 클래스가 실제 문자열이다(빈 값이면 아래 '없다' 검사가 거짓 초록이 된다)", () => {
-  expect(typeof h.eyebrow).toBe("string");
-  expect(h.eyebrow.length).toBeGreaterThan(0);
+test("전제: 제목 클래스가 실제 문자열이다(빈 값이면 아래 제목 검사가 거짓 초록이 된다)", () => {
   expect(typeof h.title).toBe("string");
   expect(h.title.length).toBeGreaterThan(0);
 });
@@ -118,7 +114,6 @@ describe.each(["ko", "en"] as const)("3. /about (%s) — 소제목 0 · 큰 제�
     const html = renderToStaticMarkup(header);
     const title = str(locale, "layout.menu.about");
     expect(html).toContain(`<h1 class="${h.title}">${esc(title)}</h1>`);
-    expect(html).not.toContain(EYEBROW_ATTR);
     // 소제목이 있던 자리(</nav> 와 <h1 사이)에 아무것도 없다
     expect(html).toMatch(/<\/nav><h1\b/);
     // 브레드크럼 현재 위치는 그대로
@@ -127,10 +122,9 @@ describe.each(["ko", "en"] as const)("3. /about (%s) — 소제목 0 · 큰 제�
 
   test("인사말 구역 — 소제목 <p> 0 · 제목(h2) · 본문 · 대표 서명은 그대로", async () => {
     const intro = mustFind(await aboutTree(locale), (el) => el.type === CompanyIntro, "CompanyIntro");
-    expect(intro.props.showEyebrow).toBe(false);
     const html = renderToStaticMarkup(await CompanyIntro(intro.props as Parameters<typeof CompanyIntro>[0]));
-    expect(html).not.toContain(EYEBROW_ATTR);
-    expect(html).not.toContain(`>${esc(str(locale, "home.company.eyebrow"))}</p>`);
+    // 제목(h2) 앞에 글 문단이 없다
+    expect(html.slice(0, html.indexOf("<h2"))).not.toMatch(/<p\b/);
     expect(html).toMatch(new RegExp(`<h2 id="company-h"[^>]*>${esc(str(locale, "home.company.lead")).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</h2>`));
     expect(html).toContain('aria-labelledby="company-h"');
     expect(html).toContain('data-testid="company-signature"');
@@ -141,55 +135,19 @@ describe.each(["ko", "en"] as const)("3. /about (%s) — 소제목 0 · 큰 제�
   });
 });
 
-describe("3. 다른 화면은 그대로 — 선택 prop 을 넘기지 않으면 예전과 같다", () => {
-  test.for(["ko", "en"] as const)("홈 #company (%s) — 소제목이 h2 바로 앞에 그대로 있다", async (locale) => {
+describe("3. 다른 화면도 소제목 0 (시안 2차 8번 — 예전에는 /about 만 숨겼다)", () => {
+  test.for(["ko", "en"] as const)("홈 #company (%s) — /about 과 같은 인사말, h2 앞에 글 문단이 없다", async (locale) => {
     state.locale = locale;
     const html = renderToStaticMarkup(await CompanyIntro());
-    expect(html).toContain(`<p ${EYEBROW_ATTR}>${esc(str(locale, "home.company.eyebrow"))}</p><h2 id="company-h"`);
-    expect(count(html, EYEBROW_ATTR)).toBe(1);
+    expect(html).toContain('<h2 id="company-h"');
+    expect(html.slice(0, html.indexOf("<h2"))).not.toMatch(/<p\b/);
   });
 
-  test("홈 페이지는 CompanyIntro 에 소제목 끄기 prop 을 넘기지 않는다", () => {
-    const home = codeOf("app/[locale]/(site)/page.tsx");
-    expect(home).toMatch(/<CompanyIntro\s*\/>/);
-    expect(home).not.toMatch(/showEyebrow/);
-  });
-
-  test("PageHeader 에 소제목을 넘기면 h1 바로 앞에 그대로 그린다(/fleet · /gallery · /notices 경로)", () => {
-    const html = renderToStaticMarkup(createHeader({ eyebrow: "Vehicles" }));
-    expect(html).toContain(`<p ${EYEBROW_ATTR}>Vehicles</p><h1 class="${h.title}">t</h1>`);
-  });
-
-  test("PageHeader 에 빈 소제목을 넘기면 빈 <p> 를 남기지 않는다", () => {
-    const html = renderToStaticMarkup(createHeader({ eyebrow: "" }));
-    expect(html).not.toContain(EYEBROW_ATTR);
-    expect(html).toMatch(/<\/nav><h1\b/);
-  });
-
-  test.for([
-    ["app/[locale]/(site)/fleet/page.tsx"],
-    ["app/[locale]/(site)/gallery/page.tsx"],
-    ["app/[locale]/(site)/gallery/[album]/page.tsx"],
-    ["app/[locale]/(site)/notices/page.tsx"],
-    ["app/[locale]/(site)/notices/[id]/page.tsx"],
-  ] as const)("%s — PageHeader 에 소제목을 계속 넘긴다", ([file]) => {
-    const call = /<PageHeader\b[\s\S]*?\/>/.exec(codeOf(file));
-    expect(call, `${file} 에 PageHeader 없음`).not.toBeNull();
-    expect(call![0]).toMatch(/\beyebrow=\{/);
-  });
-
-  test("/about 은 PageHeader 에 소제목을 넘기지 않고, 인사말 구역 소제목을 끈다", () => {
-    const code = codeOf("app/[locale]/(site)/about/page.tsx");
-    const call = /<PageHeader\b[\s\S]*?\/>/.exec(code);
-    expect(call).not.toBeNull();
-    expect(call![0]).not.toMatch(/\beyebrow=/);
-    expect(code).toMatch(/<CompanyIntro\b[^>]*\bshowEyebrow=\{false\}/);
+  test("PageHeader 는 어느 화면에서나 브레드크럼 바로 다음이 h1 이다", () => {
+    const html = renderToStaticMarkup(PageHeader({ navLabel: "n", homeLabel: "Home", current: "c", title: "t" }));
+    expect(html).toContain(`</nav><h1 class="${h.title}">t</h1>`);
   });
 });
-
-function createHeader(extra: { eyebrow?: string }): ReactElement {
-  return PageHeader({ navLabel: "n", homeLabel: "Home", current: "c", title: "t", ...extra });
-}
 
 // =============================================================================
 // 9. /about 회사 정보 표 — 개업 "2013년"(en "2013") · 홈 신뢰 바는 "2013년부터" 그대로

@@ -8,6 +8,7 @@
  * P7-6 (사용자 결정 2026-10-09 — 오픈 당일 미리보기 승인): 플랜의 "기존 메뉴 10개 전부 매핑" 게이트와 "메뉴 삭제 금지" 규칙을
  *   **사용자가 직접 뒤집었다.** "회사소개·인사말·찾아오시는 길은 한 페이지인데 나눌 필요 없고, 차량운임료는 아예 빼버려,
  *   견적요청·예약확인·공지사항은 좋고, 이용안내는 빼고, 갤러리 남겨놔."
+ *     - '견적요청' 은 2026-12-29 사용자 컨펌(시안 2차 10번)으로 '견적 신청' 이 됐다 — 같은 곳으로 가는 버튼들과 같은 말.
  *     - 찾아오시는 길(/about#location) 항목 삭제 — 회사소개 페이지의 그 구역은 그대로다(옛 bo_page=map 이 그리로 301).
  *     - 차량운임료(/fares) 항목·페이지 삭제 — 대표 노선은 홈 지도(#routes). /fares 는 next.config 가 홈 #routes 로 301.
  *     - 이용안내(/guide)는 **위 메뉴에서만** 뺀다(header:false) — 푸터 고객센터 열에 남는다. 전자상거래법상 거래조건
@@ -59,7 +60,7 @@ export const LEGACY_MENU: readonly MenuItem[] = [
   { key: "about", labelKo: "회사소개", href: "/about", ready: true, header: true, group: "company" },
   { key: "fleet", labelKo: "차량소개 · 보험내용", href: "/fleet", ready: true, header: true, group: "fleet" },
   // P3-8: 6단계 위저드(/quote)를 지우고 홈 간편 견적 위젯(`id="quote"`)으로 모았다. /quote 는 next.config 가 `/#quote` 로 영구 리디렉트한다.
-  { key: "quote", labelKo: "견적요청", href: "/#quote", ready: true, header: true, group: "quote" },
+  { key: "quote", labelKo: "견적 신청", href: "/#quote", ready: true, header: true, group: "quote" },
   { key: "reservationCheck", labelKo: "예약확인", href: "/reservation/check", ready: true, header: true, group: "quote" },
   { key: "notices", labelKo: "공지사항", href: "/notices", ready: true, header: true, group: "support" },
   // P7-6: 위 메뉴에서만 뺀다 — 푸터 고객센터 열(공지사항 · 이용안내 · 갤러리)에 남는다.
@@ -72,7 +73,7 @@ export const LEGACY_MENU: readonly MenuItem[] = [
 export const HEADER_MENU: readonly MenuItem[] = LEGACY_MENU.filter((m) => m.header);
 
 /**
- * 푸터 '메뉴' 열 (시안 7 · 2026-12-28 사용자 컨펌) — 고객센터 열(support)에 없는 나머지 전부: 회사소개 · 차량소개·보험내용 · 견적요청 · 예약확인.
+ * 푸터 '메뉴' 열 (시안 7 · 2026-12-28 사용자 컨펌) — 고객센터 열(support)에 없는 나머지 전부: 회사소개 · 차량소개·보험내용 · 견적 신청 · 예약확인.
  * 영문 화면에서는 예약확인을 뺀다 — 해외 문의는 메일로 받기로 해서(사장님 요청 2026-12-27) 온라인으로 조회할 접수가 없다. 페이지는 그대로다.
  */
 export function footerMenu(locale: string): readonly MenuItem[] {

@@ -411,7 +411,7 @@ describe("4·8. components/home/RecentFeed.tsx 정적 검사", () => {
     expect(code).toMatch(/getTranslations\(\s*["']home\.recentFeed["']\s*\)/);
     const keys = new Set(Object.keys(ko.home.recentFeed));
     // P3-8: 간편 접수(차종 없음) 항목은 차종 칸을 뺀 itemLabelNoVehicle 로 그린다.
-    expect([...keys].sort()).toEqual(["eyebrow", "itemLabel", "itemLabelNoVehicle", "listLabel", "statusConfirmed", "statusNew", "title"]);
+    expect([...keys].sort()).toEqual(["itemLabel", "itemLabelNoVehicle", "listLabel", "statusConfirmed", "statusNew", "title"]);
     const used = [...code.matchAll(/\bt(?:\.rich)?\(\s*["']([A-Za-z]+)["']/g)].map((m) => m[1]);
     expect(used.length).toBeGreaterThan(0);
     for (const k of used) expect(keys.has(k), `ko.json 에 없는 키 ${k}`).toBe(true);
@@ -828,7 +828,7 @@ describe("12. '최근' 기간 창 — 경계 · 카피 대조 · 0건 숨김", (
     expect(feed.statusNew).toBe("접수");
     expect(feed.statusConfirmed).toBe("상담완료");
     // 키 목록을 고정한다 — 누가 '상담완료일 뿐입니다' 같은 해설 키를 더하면 여기서 멈춘다.
-    expect(Object.keys(feed).sort()).toEqual(["eyebrow", "itemLabel", "itemLabelNoVehicle", "listLabel", "statusConfirmed", "statusNew", "title"]);
+    expect(Object.keys(feed).sort()).toEqual(["itemLabel", "itemLabelNoVehicle", "listLabel", "statusConfirmed", "statusNew", "title"]);
     expect(JSON.stringify(feed)).not.toMatch(/일 뿐|뿐입니다|아닙니다|확정/);
   });
 });
