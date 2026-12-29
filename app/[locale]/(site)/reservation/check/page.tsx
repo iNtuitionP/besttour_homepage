@@ -50,7 +50,6 @@ export default async function ReservationCheckPage({ params, searchParams }: { p
       <div className={s.wrap}>
         <div className={c.narrow}>
           <header className={s.pageHead}>
-            <p className={s.eyebrow}>{t("eyebrow")}</p>
             <h1 className={s.title}>{t("title")}</h1>
           </header>
 

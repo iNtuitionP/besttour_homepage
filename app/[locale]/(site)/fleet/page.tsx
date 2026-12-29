@@ -1,7 +1,7 @@
 /**
  * /fleet — 차량소개 · 보험내용 (P6-3). 서버 컴포넌트, SSG + ISR(revalidate 600).
  *
- * 차량 카드는 홈 FleetSection 그대로 — 정원(vehicles.capacity) · 사진·설명(vehicles.image_path·description_ko, 0024) · [견적 신청하기] CTA
+ * 차량 카드는 홈 FleetSection 그대로 — 이름(인승) · 사진·설명(vehicles.image_path·description_ko, 0024) · 구역에 하나인 [견적 신청하기] CTA
  * (홈 간편 견적 `/#quote` — P3-8: 위저드와 차종 프리필은 없어졌다. 차종은 사장님이 전화로 확인한다. 그래서 CTA 는 차종별 견적을
  * 약속하지 않는다 — 리뷰 P2-8). 가격 없음.
  * 옛 사이트 차종 원문(인벤토리 §2 H4, intro3~9)은 옮기지 않는다 — 요금표 위주이고 16인승은 25인승 본문 복붙 오류다.
@@ -47,11 +47,10 @@ export default async function FleetPage({ params }: { params: Params }) {
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [vehicles, t, tc, tFleet, tMenu] = await Promise.all([
+  const [vehicles, t, tc, tMenu] = await Promise.all([
     getVehicles(),
     getTranslations("pages.fleet"),
     getTranslations("pages.common"),
-    getTranslations("home.fleet"),
     getTranslations("layout.menu"),
   ]);
   const ui = ledgerUi(locale);
@@ -62,7 +61,6 @@ export default async function FleetPage({ params }: { params: Params }) {
         navLabel={tc("breadcrumb")}
         homeLabel={tc("home")}
         current={tMenu("fleet")}
-        eyebrow={tFleet("eyebrow")}
         title={tMenu("fleet")}
       />
 
@@ -86,7 +84,7 @@ export default async function FleetPage({ params }: { params: Params }) {
         data-section="insurance"
       >
         <div className={h.wrap}>
-          <SectionHead id="insurance-h" eyebrow={t("insurance.eyebrow")} title={ui.headings.insurance} split={false} />
+          <SectionHead id="insurance-h" title={ui.headings.insurance} split={false} />
           <div className={`${p.card} ${p.prose}`} data-testid="insurance-body">
             <OfficialKoreanNotice notice={ui.officialNotice} />
             <p lang={koLang(locale)}>{INSURANCE.body}</p>

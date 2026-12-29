@@ -240,8 +240,8 @@ describe("12. 견적 위젯 — '공항 … 노선입니다' 안내가 없다", 
 // 17. 대표 노선 — 설명 문단 없음 · split 아님
 // =============================================================================
 describe("17. 대표 노선 섹션 헤드 — 설명 문단 없이 한 열", () => {
-  test.for(["ko", "en"] as const)("%s 카탈로그 — home.routes 는 eyebrow · title 뿐", (locale) => {
-    expect(Object.keys(at(locale === "ko" ? ko : en, "home.routes") as Catalog).sort()).toEqual(["eyebrow", "title"]);
+  test.for(["ko", "en"] as const)("%s 카탈로그 — home.routes 는 title 뿐", (locale) => {
+    expect(Object.keys(at(locale === "ko" ? ko : en, "home.routes") as Catalog)).toEqual(["title"]);
   });
 
   test("RoutesSection 이 SectionHead 에 desc 를 넘기지 않고 split={false} 를 넘긴다 · 그 헤드에 설명 문단·2열 클래스가 없다", async () => {

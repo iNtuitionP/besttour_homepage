@@ -26,6 +26,8 @@
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   overscroll-behavior: contain;
+  /* 오류 난 칸으로 옮겨 갈 때 그 칸이 맨 위 줄(.bar 56px) 밑에 숨지 않게 */
+  scroll-padding-top: calc(56px + var(--space-stack-lg));
   background: var(--bg-surface);
   color: var(--text-primary);
   border-radius: var(--radius-surface);
@@ -60,26 +62,44 @@
   }
 }
 
-.close {
+/* 제목과 닫기 — 맨 위에 붙어 있는 한 줄(시안 2차 3번). 예전에는 ×만 글 위에 떠 있어 내려 읽는 동안 '계약금 환불 불가' 를 가렸다. */
+.bar {
   position: sticky;
   top: 0;
   z-index: 2;
-  align-self: flex-end;
-  /* 대화상자는 내용이 넘치는 flex 열이라, 줄이기를 막지 않으면 버튼이 40px 에서 18px 로 눌린다(P7-3 실측 — 이전에도 그랬다) */
+  /* 대화상자는 내용이 넘치는 flex 열이라, 줄이기를 막지 않으면 이 줄이 눌린다(P7-3 실측) */
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 var(--space-inline-xs) 0 var(--space-inline-md);
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-decorative);
+}
+.barTitle {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+@media (max-width: 640px) {
+  .bar {
+    padding-left: var(--space-inline-sm);
+  }
+}
+
+.close {
   display: grid;
   place-items: center;
+  flex: none;
   /* 누르는 영역 44×44(P7-4 · 예전 40px) */
   width: var(--size-target-min);
   height: var(--size-target-min);
-  /* 스크롤해도 닫기 버튼이 보이게 붙여 둔다(sticky). P7-3: 자기 줄을 차지하지 않고 제목 줄 오른쪽에 겹친다 —
-   * 아래 여백을 (위 여백 8 + 높이 44)만큼 음수로 둬 본문이 대화상자 맨 위에서 시작한다. 제목은 오른쪽 여백(40px)으로 비켜 선다
-   * (본문 안쪽 여백 16~24px 와 합치면 버튼 왼쪽 끝 52px 보다 넓다). */
-  margin: var(--space-stack-xs) var(--space-inline-xs) calc(-1 * (var(--space-stack-xs) + var(--size-target-min)));
   padding: 0;
-  border: 1px solid var(--border-decorative);
+  border: 0;
   border-radius: var(--radius-control);
-  background: var(--bg-surface);
+  background: transparent;
   color: var(--text-primary);
   cursor: pointer;
 }
@@ -97,7 +117,7 @@
 }
 
 .title {
-  margin: 0 var(--space-inline-lg) var(--space-stack-sm) 0;
+  margin: 0 0 var(--space-stack-sm);
   font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -207,8 +227,7 @@
 .done {
   text-align: center;
 }
-/* 완료 제목은 가운데 축이 배지·접수번호와 같아야 한다(P7-4) — 폼 제목의 오른쪽 여백(닫기 X 비켜 서기)만 있으면 글자가 왼쪽으로 치우쳤다.
- * 좌우를 같은 값으로 둔다(제목은 배지 아래 줄이라 X 와 겹치지 않지만, 배지가 없어도 X 를 비켜 서는 값 그대로). */
+/* 완료 제목은 가운데 축이 배지와 같아야 한다(P7-4) — 좌우를 같은 값으로 둔다 */
 .done .title {
   margin-inline: var(--space-inline-lg);
 }

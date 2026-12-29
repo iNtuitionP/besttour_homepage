@@ -33,7 +33,7 @@
   background: var(--bg-subtle);
 }
 
-/* ── 섹션 헤드 (eyebrow + 제목 [+ 설명]) ─────────────────────────────── */
+/* ── 섹션 헤드 (제목 [+ 설명]) ───────────────────────────────────────── */
 .head {
   display: grid;
   gap: var(--space-stack-sm);
@@ -51,24 +51,6 @@
   .headSplit .desc {
     margin-top: 0;
   }
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-inline-xs);
-  margin: 0;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-brand);
-}
-.eyebrow::before {
-  content: "";
-  width: 20px;
-  height: 2px;
-  background: var(--accent-decorative);
 }
 
 .title {
@@ -143,9 +125,4 @@
 .btnLg {
   min-height: 54px;
   font-size: 16px;
-}
-/* 작은 버튼(차량 카드의 견적 신청하기) — 높이 44px(P7-4 · 목업 40px 에서 누르는 영역 최소로 — 보고서 ④). 글자는 그대로 작다 */
-.btnSm {
-  min-height: var(--size-target-min);
-  font-size: 13.5px;
 }

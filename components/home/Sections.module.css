@@ -28,7 +28,7 @@
 }
 .trustItem {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-inline-sm);
   padding: var(--space-stack-sm) 0;
   border-bottom: 1px solid var(--border-decorative);
@@ -153,9 +153,10 @@
 }
 
 /* ── 차량 5종 (.fleet/.bus) ──────────────────────────────────────────── */
+/* 시안 2차 9번 A안 — 휴대폰은 사진이 왼쪽인 가로 카드, 560px 부터 사진이 위. 견적 버튼은 구역에 하나(.fleetCta). */
 .fleet {
   display: grid;
-  gap: var(--space-stack-sm);
+  gap: calc(var(--space-stack-xs) * 1.5);
 }
 @media (min-width: 560px) {
   .fleet {
@@ -179,7 +180,6 @@
 }
 .bus {
   display: flex;
-  flex-direction: column;
   overflow: hidden;
   background: var(--bg-surface);
   border: 1px solid var(--border-decorative);
@@ -194,34 +194,38 @@
 }
 .busPh {
   position: relative;
-  aspect-ratio: 16 / 10;
+  flex: none;
+  width: 128px;
+  min-height: 116px;
   overflow: hidden;
   background: var(--bg-subtle);
 }
 .busImg {
   object-fit: cover;
 }
-.busSeat {
-  position: absolute;
-  left: var(--space-inline-xs);
-  top: var(--space-stack-xs);
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  min-height: 24px;
-  padding: 0 var(--space-inline-xs);
-  border-radius: var(--radius-chip);
-  background: var(--bg-inverse);
-  color: var(--text-on-inverse);
-  font-size: 12px;
-  font-weight: 800;
-}
 .busBody {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--space-stack-xs);
-  padding: var(--space-stack-sm) var(--space-inline-sm) var(--space-stack-md);
+  justify-content: center;
+  gap: calc(var(--space-stack-xs) / 2);
+  min-width: 0;
+  padding: calc(var(--space-stack-xs) * 1.5);
+}
+@media (min-width: 560px) {
+  .bus {
+    flex-direction: column;
+  }
+  .busPh {
+    width: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+  .busBody {
+    justify-content: flex-start;
+    gap: var(--space-stack-xs);
+    padding: var(--space-stack-sm) var(--space-inline-sm) var(--space-stack-md);
+  }
 }
 .busName {
   margin: 0;
@@ -231,43 +235,18 @@
 }
 .busSpec {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.65;
-  color: var(--text-primary);
-}
-.busMeta {
-  display: grid;
-  gap: var(--space-stack-xs);
-  margin: auto 0 0;
-  padding: var(--space-stack-sm) 0 0;
-  border-top: 1px solid var(--border-decorative);
-}
-.busMeta > div {
-  display: grid;
-  /* 라벨 칸 52px — 글자가 12px 로 커져(P7-4) 영문 "Capacity" 가 넘칠 때만 넓어진다 */
-  grid-template-columns: minmax(52px, max-content) minmax(0, 1fr);
-  gap: var(--space-inline-xs);
-  align-items: baseline;
-}
-.busMeta dt {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  color: var(--text-brand);
-}
-.busMeta dd {
-  margin: 0;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 14px;
   line-height: 1.55;
   color: var(--text-primary);
 }
-.busMeta dd b {
-  color: var(--text-primary);
-  font-weight: 800;
+.fleetCta {
+  margin: var(--space-stack-md) 0 0;
 }
-.busCta {
-  margin: var(--space-stack-xs) 0 0;
+@media (min-width: 560px) {
+  .fleetCta {
+    max-width: 320px;
+    margin-inline: auto;
+  }
 }
 .fleetDisc {
   margin: var(--space-stack-md) 0 0;

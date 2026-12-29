@@ -81,7 +81,7 @@ const HEADER_EXPECTED = {
   ko: [
     ["/about", "회사소개"],
     ["/fleet", "차량소개 · 보험내용"],
-    ["/#quote", "견적요청"],
+    ["/#quote", "견적 신청"],
     ["/reservation/check", "예약확인"],
     ["/notices", "공지사항"],
     ["/gallery", "갤러리"],
@@ -98,7 +98,7 @@ const HEADER_EXPECTED = {
 
 const FOOTER_EXPECTED = {
   // 시안 7(2026-12-28 사용자 컨펌): 메뉴 열에 차량소개·보험내용 · 견적요청 · 예약확인을 더했다. 영문은 예약확인을 뺀다(해외 문의는 메일로 받는다).
-  ko: { company: [["/about", "회사소개"], ["/fleet", "차량소개 · 보험내용"], ["/#quote", "견적요청"], ["/reservation/check", "예약확인"]], support: [["/notices", "공지사항"], ["/guide", "이용안내"], ["/gallery", "갤러리"]] },
+  ko: { company: [["/about", "회사소개"], ["/fleet", "차량소개 · 보험내용"], ["/#quote", "견적 신청"], ["/reservation/check", "예약확인"]], support: [["/notices", "공지사항"], ["/guide", "이용안내"], ["/gallery", "갤러리"]] },
   en: { company: [["/about", "About Us"], ["/fleet", "Vehicles · Insurance"], ["/#quote", "Request a Quote"]], support: [["/notices", "Notices"], ["/guide", "Booking Guide"], ["/gallery", "Gallery"]] },
 } as const;
 

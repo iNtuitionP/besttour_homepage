@@ -60,7 +60,8 @@
 @media (min-width: 640px) {
   .slide {
     min-height: 440px;
-    padding: var(--space-stack-xl) var(--space-inline-lg) var(--space-section);
+    /* 아래 여백 = 컨트롤 줄 자리(64) + 16 — 64 만으로는 지역 이름표와 버튼 사이가 4px 이라 한 덩어리로 보였다(시안 2차 6번). 지금 20px */
+    padding: var(--space-stack-xl) var(--space-inline-lg) calc(var(--space-section) + var(--space-stack-sm));
   }
 }
 @media (min-width: 1024px) {
@@ -124,9 +125,11 @@
   color: var(--accent-on-inverse);
 }
 
+/* .body · .chips 의 폭은 em 이다 — ch 는 글꼴의 '0' 폭이라, 글꼴이 도착하는 순간 폭과 줄 수가 바뀌어 아래 견적칸이 밀렸다
+ * (시안 2차 7번 · 영문 태블릿 실측 0.22~0.39). 글자 폭의 차이는 임시 글꼴(app/globals.css)이 맞춘다. */
 .body {
   margin: var(--space-stack-sm) 0 0;
-  max-width: 44ch;
+  max-width: 27em;
   font-size: clamp(14px, 1.5vw, 16.5px);
   line-height: 1.7;
   color: var(--text-on-inverse);
@@ -142,7 +145,7 @@
   gap: var(--space-inline-xs);
   margin: var(--space-stack-md) 0 0;
   padding: 0;
-  max-width: 60ch;
+  max-width: 40em;
   list-style: none;
 }
 .chip,
@@ -381,10 +384,11 @@
   line-height: 1.45;
   color: var(--text-brand);
 }
+/* 15px — 칸 안의 글씨(16px) 바로 아래 단계(시안 2차 4번 · 예전 12px). 두 칸이 나란한 375px 에서도 전부 한 줄이다 */
 .fieldLabel {
-  font-size: 12px;
+  font-size: 15px;
   font-weight: 800;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
   color: var(--text-primary);
 }
 .ctrl {

@@ -5,6 +5,7 @@
  * 저장값은 한 칸(코드 하나): 시·군·구를 고르면 그 코드, "전체"면 시·도 코드(lib/codes.ts pickedCode). 대표 노선 도시(통영 등)를 고르면 옛 코드로 저장된다.
  * 읽을 때는 splitLocation 으로 두 칸에 나눠 보인다(41110 → 경기 · 수원시).
  * 하위가 없는 곳(세종 · 인천공항)과 영문 화면은 두 번째 칸이 없다 — 영문 화면은 시·도까지만 고른다(시·군·구 공식 영문 표기 자료가 없다 — lib/codes-sigungu.ts).
+ * 두 번째 칸의 첫 선택지는 "서울 전체"처럼 시·도 이름을 앞에 붙인다(시안 2차 4번) — "전체"만 보이면 무엇을 고르는 칸인지 알 수 없었다.
  * 이 파일에 한글 리터럴 없음 — 문구는 props(서버 Hero 가 카탈로그에서 읽는다).
  * 틀(.ctrl · .ctrlSelect)은 견적 위젯과 같은 Hero.module.css 를 쓴다.
  */
@@ -30,6 +31,7 @@ export interface LocationSelectProps {
   /** 첫 칸 선택지(시·도 묶음). */
   groups: LocationGroup[];
   locale: string;
+  /** all = "{region} 전체" 틀. */
   labels: { sigungu: string; all: string };
   invalid?: boolean;
   describedBy?: string;
@@ -40,6 +42,7 @@ export interface LocationSelectProps {
 export function LocationSelect({ id, fieldLabel, value, onChange, groups, locale, labels, invalid, describedBy, testId, selectRef }: LocationSelectProps) {
   const { region, sigungu } = splitLocation(value);
   const options = sigunguOptions(region, locale);
+  const regionLabel = groups.flatMap((g) => g.options).find((o) => o.value === region)?.label ?? "";
 
   return (
     <div className={s.locStack}>
@@ -72,7 +75,7 @@ export function LocationSelect({ id, fieldLabel, value, onChange, groups, locale
             aria-label={`${fieldLabel} ${labels.sigungu}`}
             data-testid={`${testId}-sigungu`}
           >
-            <option value="">{labels.all}</option>
+            <option value="">{labels.all.replace("{region}", regionLabel).trim()}</option>
             {options.map((o) => (
               <option key={o.value} value={o.value}>
                 {o.label}

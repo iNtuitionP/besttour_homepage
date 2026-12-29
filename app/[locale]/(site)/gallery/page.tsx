@@ -69,7 +69,6 @@ export default async function GalleryPage({ params }: { params: Params }) {
         navLabel={tc("breadcrumb")}
         homeLabel={tc("home")}
         current={tMenu("gallery")}
-        eyebrow={tMenu("gallery")}
         title={tGallery.rich("title", RICH)}
       />
 

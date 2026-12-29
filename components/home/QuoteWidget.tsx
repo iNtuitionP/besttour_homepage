@@ -84,6 +84,7 @@ export function QuoteWidget({
     // 틀({year}·{month}·{field})은 달력이 채운다 — next-intl 의 보간을 거치지 않도록 원문(raw)을 받는다.
     monthYear: tRoot.raw("home.hero.widget.calendar.monthYear") as string,
     dialog: tRoot.raw("home.hero.widget.calendar.dialog") as string,
+    close: tRoot("home.hero.widget.calendar.close"),
   };
   const id = useId();
   const [fields, setFields] = useState<WidgetFields>(() => initialWidgetFields(defaults));
@@ -147,7 +148,8 @@ export function QuoteWidget({
   // 모달 요약의 장소 이름 — 시·도 묶음에 있으면 그 라벨, 아니면(시·군·구 · 대표 도시) 표시 라벨("경기 수원시").
   const labelOf = (code: string) =>
     groups.flatMap((g) => g.options).find((o) => o.value === code)?.label ?? (isLocationCode(code) ? locationLabel(code, locale) : code);
-  const locationLabels = { sigungu: tRoot("home.hero.widget.sigungu"), all: tRoot("home.hero.widget.sigunguAll") };
+  // '전체' 틀({region} 전체)은 LocationSelect 가 고른 시·도 이름으로 채운다 — 원문(raw)을 받는다.
+  const locationLabels = { sigungu: tRoot("home.hero.widget.sigungu"), all: tRoot.raw("home.hero.widget.sigunguAll") as string };
 
   // 시각 선택지 — 빈 선택지 + 00:00~23:00(1시간 단위 · KST 벽시계). 표시는 언어와 무관한 24시간 표기라 카탈로그 문구가 없다.
   const renderHourOptions = (emptyLabel: string) => (

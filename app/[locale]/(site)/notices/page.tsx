@@ -53,7 +53,6 @@ export default async function NoticesPage({ params }: { params: Params }) {
         navLabel={tc("breadcrumb")}
         homeLabel={tc("home")}
         current={tMenu("notices")}
-        eyebrow={tNotice("csTitle")}
         title={tMenu("notices")}
       />
 

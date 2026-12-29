@@ -11,8 +11,8 @@
  * 회사 정보 표는 원장 COMPANY 필드 + 원장 라벨만(리터럴 0) — 법정 페이지의 LegalRecordList 재사용. 개업 값 "{년}년" 은
  * 원장 establishedYear(등록증 개업일) 보간(pages.about.facts.sinceValue) — 연차("N년")는 표시하지 않는다.
  * 사장님 요청 9(2026-10-10): 표의 값은 "2013년부터" 가 아니라 "2013년". 홈 신뢰 바(home.trust.since "2013년부터")는 그대로다.
- * 사장님 요청 3(2026-10-10): 페이지 머리와 인사말 구역의 작은 글씨 소제목 "회사소개" 를 뺐다(h1·h2 는 남김) —
- * PageHeader 에 eyebrow 를 넘기지 않고 CompanyIntro 에 showEyebrow={false} 를 넘긴다(tests/about-owner-requests.test.ts).
+ * 제목 위 작은 글씨 소제목은 없다 — 사장님 요청 3(2026-10-10)으로 이 페이지에서 먼저 뺐고, 시안 2차 8번(2026-12-29)으로 사이트 전체에서 지웠다.
+ * 찾아오시는 길의 소제목이던 '본사' 는 주소 앞으로 옮겼다(지사 줄과 같은 모양).
  * #location: 주소는 원장, 지도 임베드 없음(아래 TEMP 마커). 카카오맵·네이버 지도 **검색 URL** 에 주소를 인코딩한 외부 링크만
  * 건다(API 키 불필요). 대중교통 안내는 확인된 정보가 없어 쓰지 않는다.
  * 요청 시점 API(headers·cookies·searchParams) 사용 0 — 정적 렌더.
@@ -125,7 +125,7 @@ export default async function AboutPage({ params }: { params: Params }) {
         title={tMenu("about")}
       />
 
-      <CompanyIntro showEyebrow={false} />
+      <CompanyIntro />
 
       <section className={`${h.section} ${h.toneLav}`} aria-labelledby="facts-h" data-section="facts">
         <div className={h.wrap}>
@@ -154,15 +154,11 @@ export default async function AboutPage({ params }: { params: Params }) {
         data-section="location"
       >
         <div className={h.wrap}>
-          <SectionHead
-            id="location-h"
-            eyebrow={footer.headOffice}
-            title={t("location.title")}
-          />
+          <SectionHead id="location-h" title={t("location.title")} />
           <div className={p.card} data-testid="location-card">
             <OfficialKoreanNotice notice={ui.officialNotice} />
-            <p className={p.lead} lang={valueLang}>
-              {COMPANY.address}
+            <p className={p.lead}>
+              {footer.headOffice} · {valueLang ? <span lang={valueLang}>{COMPANY.address}</span> : COMPANY.address}
             </p>
             {COMPANY.branchAddress.trim() !== "" ? (
               <p className={p.muted}>
